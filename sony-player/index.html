@@ -292,7 +292,7 @@ function currentText() {
   if (S.msg && performance.now() < S.msgUntil) return S.msg;
   const c = cur();
   switch (S.dspl) {
-    case 0: return (c.title || (S.src === 0 ? (S.sys.bridge || S.sys.capturing ? 'NO TRACK' : 'SYSTEM') : (S.list.length ? 'PAUSE' : 'NO DEVICE'))).toUpperCase();
+    case 0: return (c.title || (S.src === 0 ? (S.sys.bridge ? 'NO TRACK' : (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'NO BRIDGE' : 'OPEN LOCALHOST:8765')) : (S.list.length ? 'PAUSE' : 'NO DEVICE'))).toUpperCase();
     case 1: return (c.artist || 'NO ARTIST').toUpperCase();
     case 2: return (c.album || 'NO ALBUM').toUpperCase();
     case 3: { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
