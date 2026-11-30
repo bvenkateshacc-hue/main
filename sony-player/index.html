@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSX-A410BT Now Playing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{ --red:#ff2d2d; --lcd:#f4ecd4; --bg:#0d0e11; --ink:#c8cad0; }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:radial-gradient(1200px 600px at 50% 30%,#23262d,#0d0e11 70%) fixed;color:var(--ink);
+    font:14px/1.5 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+  main{max-width:1460px;margin:0 auto;padding:4vh 2vw 6vh}
+  #unit{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .hit{fill:rgba(255,255,255,0);cursor:pointer;stroke:none}
+  .hit:hover{fill:rgba(255,255,255,.04)}
+  .hit:active{fill:rgba(255,255,255,.14)}
+  .lab{font:600 17px Arial,Helvetica,sans-serif;fill:#c4c6cc;pointer-events:none}
+  .red{fill:var(--red);filter:url(#glow)}
+  .num{font:700 24px Arial,Helvetica,sans-serif;fill:var(--red);filter:url(#glow);pointer-events:none;text-anchor:middle}
+  .small{font:600 14px Arial,Helvetica,sans-serif;fill:#b8bac0;pointer-events:none;text-anchor:middle}
+  .ch{font:400 82px 'Share Tech Mono',Consolas,'Courier New',monospace;text-anchor:middle;fill:var(--lcd);pointer-events:none}
+  .ghostch{fill:#fff;opacity:.055}
+  #lcdChars .ch{filter:url(#lcdglow)}
+  .ico{fill:none;stroke:var(--lcd);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.1;transition:opacity .15s}
+  .ico.on{opacity:1;filter:url(#lcdglow)}
+  .ico.fill{fill:var(--lcd)}
+  .off #lcdChars,.off #bars,.off #lcdIcons{display:none}
+  .off .red,.off .num{opacity:.9}
+  .panel{margin:3vh auto 0;max-width:1100px;display:grid;gap:14px}
+  .status{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;font-size:13px}
+  .pill{padding:3px 10px;border:1px solid #2f323a;border-radius:99px;background:#15171c}
+  .pill b{color:#fff;font-weight:600}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin-right:6px}
+  .dot.ok{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+  details{background:#13151a;border:1px solid #262930;border-radius:10px;padding:10px 16px}
+  summary{cursor:pointer;color:#fff}
+  code,kbd{background:#1c1f26;padding:1px 6px;border-radius:5px;font-size:12.5px}
+  ul{margin:8px 0;padding-left:20px} li{margin:3px 0}
+  @media (max-width:640px){ .status{font-size:12px} }
+</style>
+</head>
+<body>
+<main>
+<svg id="unit" viewBox="0 0 1452 445" role="application" aria-label="Sony DSX-A410BT style head unit">
+  <defs>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b4d52"/><stop offset=".12" stop-color="#2d2e32"/><stop offset=".85" stop-color="#1d1e21"/><stop offset="1" stop-color="#0f1011"/>
+    </linearGradient>
+    <linearGradient id="panelg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121214"/><stop offset="1" stop-color="#070708"/></linearGradient>
+    <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#141415"/><rect width="4" height="4" fill="#2b2c2e"/><rect x="4" y="4" width="4" height="4" fill="#2b2c2e"/>
+    </pattern>
+    <radialGradient id="knobg" cx=".38" cy=".32" r=".9"><stop offset="0" stop-color="#4d4d50"/><stop offset=".6" stop-color="#2a2a2c"/><stop offset="1" stop-color="#18181a"/></radialGradient>
+    <linearGradient id="knobring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5b5f"/><stop offset=".5" stop-color="#0e0e0f"/><stop offset="1" stop-color="#3a3b3e"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0b"/><stop offset=".55" stop-color="#17181b"/><stop offset=".56" stop-color="#202226"/><stop offset="1" stop-color="#16171a"/></linearGradient>
+    <linearGradient id="usbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55575c"/><stop offset=".4" stop-color="#26272a"/><stop offset="1" stop-color="#101012"/></linearGradient>
+    <linearGradient id="bassg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4040"/><stop offset="1" stop-color="#d11414"/></linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="lcdglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="lcdclip"><rect x="440" y="205" width="570" height="90"/></clipPath>
+  </defs>
+
+  <!-- body -->
+  <rect x="0" y="0" width="1452" height="445" rx="42" fill="url(#bezel)"/>
+  <rect x="2" y="2" width="1448" height="441" rx="40" fill="none" stroke="#6a6c72" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M95,35 H1340 Q1385,35 1385,80 V365 Q1385,410 1340,410 H95 Q50,410 50,365 V80 Q50,35 95,35 Z" fill="url(#panelg)" stroke="#000" stroke-width="3"/>
+
+  <!-- carbon corners -->
+  <path d="M72,58 Q72,52 80,52 H170 L215,112 L200,128 H72 Z" fill="url(#carbon)"/>
+  <path d="M72,300 H190 L240,365 L225,392 H80 Q72,392 72,384 Z" fill="url(#carbon)"/>
+  <path d="M1210,52 H1335 Q1363,52 1363,80 V200 H1262 L1210,125 Z" fill="url(#carbon)"/>
+  <path d="M1262,262 H1363 V365 Q1363,392 1335,392 H1250 L1200,325 Z" fill="url(#carbon)"/>
+
+  <!-- red accent lines -->
+  <g fill="none" stroke="var(--red)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path d="M110,57 L190,128"/>
+    <path d="M112,385 L178,330"/>
+    <path d="M330,300 L385,372 Q395,385 415,385 L1030,385 Q1065,385 1090,350 L1120,305 Q1135,282 1160,282 L1255,282"/>
+    <path d="M1118,142 Q1138,177 1172,177 L1215,177 L1342,58"/>
+  </g>
+
+  <!-- knob -->
+  <circle cx="253" cy="231" r="98" fill="url(#knobring)"/>
+  <circle cx="253" cy="231" r="88" fill="#0a0a0b"/>
+  <circle cx="253" cy="231" r="82" fill="url(#knobg)"/>
+  <g id="knobRot" style="transform-origin:253px 231px">
+    <circle cx="253" cy="231" r="80" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2" stroke-dasharray="2 5"/>
+    <circle cx="253" cy="160" r="3.5" fill="#fff" fill-opacity=".55"/>
+  </g>
+  <g transform="translate(253,231)" opacity=".92">
+    <rect x="-23" y="-23" width="46" height="46" rx="6" fill="none" stroke="#d6d6da" stroke-width="3"/>
+    <path d="M-11,13 V-13 L11,13 V-13" fill="none" stroke="#d6d6da" stroke-width="4.5" stroke-linejoin="miter"/>
+  </g>
+  <text x="366" y="231" transform="rotate(90 366 231)" class="small" style="font-size:12px;letter-spacing:.6px">MENU/VOICE</text>
+  <text x="382" y="231" transform="rotate(90 382 231)" class="small" style="font-size:12px;letter-spacing:.6px">PUSH ENTER</text>
+
+  <!-- left buttons -->
+  <rect x="73" y="190" width="100" height="84" rx="16" fill="#1a1b1d" stroke="#0a0a0b" stroke-width="2"/>
+  <text x="83" y="237" class="lab" style="font-size:17px">PTY</text>
+  <g stroke="var(--red)" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#glow)"><circle cx="124" cy="229" r="7"/><path d="M129,235 L135,241"/></g>
+
+  <rect x="165" y="86" width="12" height="5" rx="2" fill="#777"/>
+  <text x="177" y="97" class="lab">OFF</text>
+  <text x="179" y="116" class="lab red" style="font-size:19px">SRC</text>
+
+  <g filter="url(#glow)" fill="var(--red)"><path d="M104,292 q-3,0 -3,4 q2,10 11,15 q4,2 5,-2 l-1,-4 l-5,-2 l-2,2 q-4,-2 -6,-6 l2,-2 l-1,-5 z" transform="translate(-1,-4) scale(.95)"/></g>
+  <text x="85" y="324" class="lab red" style="font-size:19px">CALL</text>
+
+  <g fill="none" stroke="#b7b9bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M200,334 H212 q8,0 8,8 q0,8 -8,8 H200 M205,329 L199,334 L205,339" transform="translate(-8,-4) scale(.9)"/></g>
+  <text x="161" y="362" class="lab" style="font-size:17px">MODE</text>
+  <path d="M308,364 h14 v14 h-14 z" fill="none" stroke="#4a4b4e" stroke-width="2" opacity=".0"/>
+  <g transform="translate(300,350)" opacity=".7"><rect x="0" y="0" width="14" height="16" rx="2" fill="none" stroke="#6a6c71" stroke-width="1.8"/><rect x="3" y="0" width="8" height="5" fill="#6a6c71"/></g>
+
+  <!-- right buttons -->
+  <g filter="url(#glow)" fill="var(--red)">
+    <polygon points="1250,103 1250,117 1261,110"/><polygon points="1261,103 1261,117 1272,110"/><rect x="1274" y="103" width="3" height="14"/>
+  </g>
+  <g filter="url(#glow)" fill="var(--red)" transform="translate(1240,0)">
+    <polygon points="0,318 0,332 -11,325"/><polygon points="-11,318 -11,332 -22,325"/><rect x="-27" y="318" width="3" height="14"/>
+  </g>
+  <rect x="1318" y="288" width="44" height="3" rx="1.5" fill="#777"/>
+  <text x="1296" y="304" class="lab" style="font-size:15px;opacity:.8">SCRL</text>
+  <text x="1294" y="323" class="lab red" style="font-size:19px">DSPL</text>
+
+  <rect x="1180" y="190" width="190" height="72" rx="24" fill="url(#usbg)" stroke="#000" stroke-width="2"/>
+  <rect x="1182" y="192" width="186" height="68" rx="22" fill="none" stroke="#fff" stroke-opacity=".12"/>
+  <g transform="translate(1332,226)" fill="none" stroke="#e6e6ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+    <path d="M0,-17 V14"/><circle cx="0" cy="16" r="3.5" fill="#e6e6ea"/><path d="M0,0 L-8,-6 V-10 M0,-6 L8,-12 V-14"/><rect x="-11" y="-13" width="6" height="5" fill="#e6e6ea" stroke="none"/><circle cx="8" cy="-15" r="3" fill="#e6e6ea" stroke="none"/>
+  </g>
+  <circle cx="1153" cy="355" r="30" fill="#050506"/>
+  <circle cx="1153" cy="355" r="24" fill="none" stroke="var(--red)" stroke-width="7" filter="url(#glow)"/>
+  <circle cx="1153" cy="355" r="15" fill="#08080a"/>
+
+  <!-- display housing -->
+  <path d="M470,75 H1030 L1080,125 V300 Q1080,312 1068,312 H432 Q420,312 420,300 V125 Z" fill="url(#glass)" stroke="#000" stroke-width="3"/>
+  <path d="M432,300 H1068" stroke="#000" stroke-width="1" opacity=".0"/>
+  <text x="725" y="108" text-anchor="middle" fill="#f1f1f1" style="font:700 38px 'Times New Roman',Georgia,serif;letter-spacing:3px">SONY</text>
+  <g fill="#7b7d83" opacity=".9"><path d="M425,138 l9,8 l-7,8 l-3,-3 m3,-13 v22 l9,-7 l-9,-8" fill="none" stroke="#7b7d83" stroke-width="2"/></g>
+  <text x="447" y="148" style="font:600 19px Arial,Helvetica,sans-serif;fill:#8b8d93;letter-spacing:-.3px">Bluetooth</text>
+  <text x="1068" y="150" text-anchor="end" style="font:600 18px Arial,Helvetica,sans-serif;fill:#8b8d93">DSX-A410BT</text>
+
+  <!-- LCD -->
+  <g id="lcdIcons">
+    <path id="icoNote" class="ico fill" stroke="none" d="M0,-15 v20 a6,6 0 1 1 -3,-5 v-13 l13,-3 v6 z" transform="translate(445,252)"/>
+    <text id="icoEQ" x="500" y="205" style="font:italic 700 24px 'Share Tech Mono',monospace;fill:var(--lcd);opacity:.1">EQ</text>
+    <g id="icoRep" class="ico" transform="translate(612,196)"><path d="M-9,-3 H6 l-3,-4 M9,3 H-6 l3,4"/></g>
+    <g id="icoShuf" class="ico" transform="translate(655,196)"><path d="M-10,4 H-5 L3,-4 H10 M-10,-4 H-5 L3,4 H10 M7,-7 L10,-4 L7,-1 M7,1 L10,4 L7,7"/></g>
+    <g id="icoBT" class="ico" transform="translate(1013,203)"><path d="M-6,-7 L7,5 L0,11 V-11 L7,-5 L-6,7"/></g>
+    <g id="icoSig" class="ico" transform="translate(1012,242)"><path d="M3,-5 a7,7 0 0 1 0,10 M7,-8 a11,11 0 0 1 0,16"/><rect x="-10" y="-6" width="8" height="12" rx="1.5"/></g>
+    <g id="icoUSB" class="ico" transform="translate(1012,268)"><rect x="-9" y="-6" width="12" height="12" rx="2"/><path d="M6,-5 a7,7 0 0 1 0,10"/></g>
+  </g>
+  <g id="ghost"></g>
+  <g id="lcdChars" transform="translate(34,0) skewX(-7)"></g>
+  <g id="bars" clip-path="url(#lcdclip)"></g>
+
+  <!-- under-display legend -->
+  <g class="small" style="font-size:15px">
+    <path d="M455,314 l8,0 l-4,7 z M541,321 l8,0 l-4,-7 z" fill="#c4c6cc" opacity="0" />
+    <text x="455" y="317" style="text-anchor:middle;font-size:12px;fill:#c4c6cc">▼ ALBUM ▲</text>
+  </g>
+  <g fill="none" stroke="#c4c6cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+    <path d="M578,314 h12 l-3,-3.5 M598,321 h-12 l3,3.5" transform="translate(0,-1)"/>
+    <path d="M857,311 h5 l8,7 h6 M857,321 h5 l8,-7 h6 M873,308 l3,3 l-3,3 M873,318 l3,3 l-3,3" transform="translate(-2,0)"/>
+  </g>
+  <text x="725" y="320" class="small" style="font-size:17px;letter-spacing:.3px;fill:#c4c6cc">55W×4</text>
+  <text x="949" y="320" class="small" style="font-size:15px;fill:#c4c6cc">MIC</text>
+  <g fill="#c4c6cc" opacity=".9"><polygon points="1022,311 1022,323 1032,317"/><rect x="1038" y="311" width="3.6" height="12"/><rect x="1045" y="311" width="3.6" height="12"/></g>
+
+  <!-- preset strips -->
+  <g id="presets"></g>
+
+  <!-- EXTRA BASS -->
+  <path id="bassBtn" d="M662,330 H794 L808,364 H648 Z" fill="url(#bassg)" stroke="#7a0a0a" stroke-width="1.5"/>
+  <path d="M662,330 H794 L808,364 H648 Z" fill="none" stroke="#fff" stroke-opacity=".12"/>
+  <text x="725" y="352" text-anchor="middle" style="font:700 21px Arial Narrow,Arial,sans-serif;fill:#fff;letter-spacing:.3px;pointer-events:none">EXTRA BASS</text>
+  <circle id="bassLed" cx="632" cy="347" r="5" fill="#ffcc33" opacity="0"/>
+
+  <!-- hit areas -->
+  <g id="hits">
+    <rect class="hit" data-act="src" x="115" y="80" width="125" height="60" rx="10"/>
+    <rect class="hit" data-act="pty" x="73" y="190" width="95" height="84" rx="16"/>
+    <rect class="hit" data-act="call" x="73" y="285" width="115" height="50" rx="10"/>
+    <rect class="hit" data-act="mode" x="140" y="335" width="95" height="50" rx="10"/>
+    <circle class="hit" data-act="knob" cx="253" cy="231" r="86" style="fill:rgba(255,255,255,0)"/>
+    <rect class="hit" data-act="next" x="1215" y="62" width="130" height="60" rx="10"/>
+    <rect class="hit" data-act="prev" x="1215" y="285" width="75" height="60" rx="10" transform="translate(-30,0)"/>
+    <rect class="hit" data-act="dspl" x="1290" y="285" width="85" height="50" rx="10"/>
+    <rect class="hit" data-act="usb" x="1180" y="190" width="190" height="72" rx="24"/>
+    <path class="hit" data-act="bass" d="M662,330 H794 L808,364 H648 Z"/>
+  </g>
+  <text id="stDot" x="0" y="0" style="display:none"></text>
+</svg>
+
+<audio id="aud" preload="auto"></audio>
+<input id="file" type="file" accept="audio/*" multiple hidden>
+
+<div class="panel">
+  <div class="status">
+    <span class="pill"><span class="dot" id="dBridge"></span>Now-playing bridge: <b id="tBridge">searching…</b></span>
+    <span class="pill"><span class="dot" id="dCap"></span>Audio capture: <b id="tCap">off</b></span>
+    <span class="pill">Source: <b id="tSrc">SYSTEM</b></span>
+  </div>
+  <details>
+    <summary>How it works &amp; controls</summary>
+    <ul>
+      <li><b>SYSTEM</b> source shows whatever plays on your computer. Track title/artist/album come from the small helper <code>bridge.py</code> (run it once, see README); the spectrum comes from sharing your system/tab audio when the browser asks.</li>
+      <li><b>USB</b> source: click the USB port to load your own audio files — plays through the unit with EQ and EXTRA BASS.</li>
+      <li><kbd>SRC</kbd> tap = change source, hold = power off/on · knob: scroll/drag = volume, click = mute · <kbd>PTY</kbd> = EQ preset · <kbd>DSPL</kbd> = title / artist / album / clock / spectrum.</li>
+      <li>Presets: <b>1/2</b> album ▼▲ · <b>3</b> repeat · <b>4</b> shuffle · <b>5</b> (MIC) share system audio · <b>6</b> play/pause. Keys: <kbd>Space</kbd>, <kbd>←</kbd>/<kbd>→</kbd>, <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>D</kbd>, <kbd>E</kbd>.</li>
+      <li>EQ and EXTRA BASS only affect audio played by this page (USB source); browsers can't alter other apps' sound.</li>
+    </ul>
+  </details>
+</div>
+</main>
+
+<script>
+(() => {
+'use strict';
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s);
+const mk = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const BR = new URLSearchParams(location.search).get('bridge') || 'http://127.0.0.1:8765';
+const SRC = ['SYSTEM', 'USB'];
+const EQS = [['FLAT',0,0,0],['ROCK',4,-1,4],['POP',-1,3,2],['HIP-HOP',5,0,2],['JAZZ',3,0,3],['VOCAL',-2,4,1],['EDM',5,-1,4]];
+const COLS = 12;
+
+const S = {
+  on: true, src: 0, vol: 18, mute: false, eq: 0, bass: false, dspl: 0, repeat: false, shuffle: false,
+  sys: { title: '', artist: '', album: '', playing: false, bridge: false, capturing: false },
+  list: [], idx: -1, msg: '', msgUntil: 0
+};
+const aud = $('#aud');
+const svg = $('#unit');
+
+/* ---------- build LCD ---------- */
+const chars = [];
+for (let i = 0; i < COLS; i++) {
+  const x = 463 + i * 43.5 + 21.75;
+  const g = mk('text', { x, y: 277, class: 'ch ghostch' }); g.textContent = '8'; $('#ghost').append(g);
+  const t = mk('text', { x, y: 277, class: 'ch' }); $('#lcdChars').append(t); chars.push(t);
+}
+// ghost layer shares the skew
+$('#ghost').setAttribute('transform', 'translate(34,0) skewX(-7)');
+const NB = 32, bars = [];
+for (let i = 0; i < NB; i++) { const r = mk('rect', { x: 463 + i * 16.4, y: 277, width: 12, height: 2, fill: 'var(--lcd)' }); r.style.filter = 'url(#lcdglow)'; $('#bars').append(r); bars.push(r); }
+
+/* ---------- preset strips ---------- */
+const presetX = [436, 521, 605, 848, 932, 1016];
+presetX.forEach((x, i) => {
+  const p = $('#presets');
+  p.append(mk('rect', { x: x - 38, y: 334, width: 76, height: 18, rx: 4, fill: '#0c0c0d', stroke: '#2a2b2e' }));
+  const t = mk('text', { x, y: 378, class: 'num' }); t.textContent = i + 1; p.append(t);
+  const h = mk('rect', { x: x - 40, y: 330, width: 80, height: 60, class: 'hit' }); h.dataset.act = 'p' + (i + 1); $('#hits').append(h);
+});
+
+/* ---------- audio graph ---------- */
+let ctx, chain = {}, anLocal, anSys, capStream, capNode;
+function ensureCtx() {
+  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = ctx.createMediaElementSource(aud);
+  chain.low = ctx.createBiquadFilter(); chain.low.type = 'lowshelf'; chain.low.frequency.value = 120;
+  chain.mid = ctx.createBiquadFilter(); chain.mid.type = 'peaking'; chain.mid.frequency.value = 1500; chain.mid.Q.value = .8;
+  chain.high = ctx.createBiquadFilter(); chain.high.type = 'highshelf'; chain.high.frequency.value = 6000;
+  chain.bass = ctx.createBiquadFilter(); chain.bass.type = 'lowshelf'; chain.bass.frequency.value = 90;
+  chain.gain = ctx.createGain();
+  anLocal = ctx.createAnalyser(); anLocal.fftSize = 256; anLocal.smoothingTimeConstant = .75;
+  anSys = ctx.createAnalyser(); anSys.fftSize = 256; anSys.smoothingTimeConstant = .75;
+  src.connect(chain.low); chain.low.connect(chain.mid); chain.mid.connect(chain.high); chain.high.connect(chain.bass);
+  chain.bass.connect(chain.gain); chain.gain.connect(anLocal); anLocal.connect(ctx.destination);
+  applyAudio();
+}
+function applyAudio() {
+  if (!ctx) return;
+  const e = EQS[S.eq];
+  chain.low.gain.value = e[1]; chain.mid.gain.value = e[2]; chain.high.gain.value = e[3];
+  chain.bass.gain.value = S.bass ? 9 : 0;
+  chain.gain.gain.value = (S.mute || !S.on) ? 0 : Math.pow(S.vol / 50, 2);
+}
+
+/* ---------- display text ---------- */
+function flash(t, ms = 1600) { S.msg = String(t).toUpperCase(); S.msgUntil = performance.now() + ms; mq.text = null; tick(); }
+function cur() {
+  if (S.src === 0) return S.sys;
+  const t = S.list[S.idx];
+  return t ? { title: t.title, artist: t.artist, album: t.album, playing: !aud.paused } : { title: '', artist: '', album: '', playing: false };
+}
+function currentText() {
+  if (!S.on) return '';
+  if (S.msg && performance.now() < S.msgUntil) return S.msg;
+  const c = cur();
+  switch (S.dspl) {
+    case 0: return (c.title || (S.src === 0 ? (S.sys.bridge || S.sys.capturing ? 'NO TRACK' : 'SYSTEM') : (S.list.length ? 'PAUSE' : 'NO DEVICE'))).toUpperCase();
+    case 1: return (c.artist || 'NO ARTIST').toUpperCase();
+    case 2: return (c.album || 'NO ALBUM').toUpperCase();
+    case 3: { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+    default: return '';
+  }
+}
+let mq = { text: null, pos: 0, hold: 0 };
+function tick() {
+  const txt = currentText();
+  if (txt !== mq.text) mq = { text: txt, pos: 0, hold: 4 };
+  let w;
+  if (txt.length <= COLS) w = txt;
+  else if (mq.hold > 0) { mq.hold--; w = txt.slice(0, COLS); }
+  else { const loop = txt + '   '; w = (loop + loop).slice(mq.pos, mq.pos + COLS); mq.pos = (mq.pos + 1) % loop.length; if (mq.pos === 0) mq.hold = 4; }
+  const showBars = S.on && S.dspl === 4 && !(S.msg && performance.now() < S.msgUntil);
+  barsOn = showBars;
+  chars.forEach((c, i) => { c.textContent = showBars ? '' : (w[i] || ''); });
+  icons();
+}
+setInterval(tick, 330);
+
+function setIco(id, on) { const e = $(id); if (!e) return; if (e.tagName === 'text') e.style.opacity = on ? 1 : .1; else e.classList.toggle('on', !!on); }
+function icons() {
+  const c = cur();
+  setIco('#icoNote', S.on && c.playing);
+  setIco('#icoEQ', S.on && S.eq > 0);
+  setIco('#icoRep', S.on && S.repeat);
+  setIco('#icoShuf', S.on && S.shuffle);
+  setIco('#icoBT', S.on && S.src === 0 && (S.sys.bridge || S.sys.capturing));
+  setIco('#icoSig', S.on && S.src === 0 && S.sys.capturing);
+  setIco('#icoUSB', S.on && S.src === 1 && S.list.length > 0);
+  $('#bassLed').style.opacity = S.on && S.bass ? 1 : 0;
+  svg.classList.toggle('off', !S.on);
+  $('#tSrc').textContent = S.on ? SRC[S.src] : 'OFF';
+  $('#dBridge').classList.toggle('ok', S.sys.bridge); $('#tBridge').textContent = S.sys.bridge ? 'connected' : 'not running';
+  $('#dCap').classList.toggle('ok', S.sys.capturing); $('#tCap').textContent = S.sys.capturing ? 'sharing' : 'off';
+  $('#knobRot').style.transform = `rotate(${S.vol * 5.4 - 135}deg)`;
+}
+
+/* ---------- spectrum ---------- */
+let barsOn = false, fake = new Array(NB).fill(0), fakeT = 0;
+function raf() {
+  requestAnimationFrame(raf);
+  if (!barsOn) { bars.forEach(b => b.setAttribute('height', 0)); return; }
+  const c = cur(); const an = S.src === 1 ? anLocal : anSys;
+  let vals = new Array(NB).fill(0);
+  const real = (S.src === 1 && !aud.paused && an) || (S.src === 0 && S.sys.capturing && an);
+  if (real) {
+    const d = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(d);
+    for (let i = 0; i < NB; i++) { const a = Math.floor(Math.pow(i / NB, 1.6) * 100) + 1, b = Math.floor(Math.pow((i + 1) / NB, 1.6) * 100) + 2; let m = 0; for (let k = a; k < b; k++) m = Math.max(m, d[k] || 0); vals[i] = m / 255; }
+  } else if (S.src === 0 && c.playing) {         // metadata says playing but no audio shared: idle animation
+    fakeT += .09;
+    for (let i = 0; i < NB; i++) { const tgt = (.25 + .45 * Math.abs(Math.sin(fakeT * (.7 + i * .09) + i))) * (1 - i / (NB * 1.4)); fake[i] += (tgt - fake[i]) * .3; vals[i] = fake[i]; }
+  }
+  bars.forEach((b, i) => { const h = Math.max(2, Math.round(vals[i] * 62 / 3) * 3 || 2); b.setAttribute('height', h); b.setAttribute('y', 277 - h); });
+}
+requestAnimationFrame(raf);
+
+/* ---------- system audio capture ---------- */
+async function startCapture() {
+  if (S.sys.capturing) return;
+  try {
+    ensureCtx();
+    const st = await navigator.mediaDevices.getDisplayMedia({ video: { width: 2, height: 2, frameRate: 1 }, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    if (!st.getAudioTracks().length) { st.getTracks().forEach(t => t.stop()); flash('NO AUDIO'); return; }
+    capStream = st; capNode = ctx.createMediaStreamSource(new MediaStream(st.getAudioTracks())); capNode.connect(anSys);
+    S.sys.capturing = true; flash('SHARING');
+    st.getAudioTracks()[0].addEventListener('ended', stopCapture);
+    st.getVideoTracks().forEach(t => t.addEventListener('ended', stopCapture));
+  } catch (e) { flash('NO AUDIO'); }
+}
+function stopCapture() {
+  try { capNode && capNode.disconnect(); capStream && capStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  capNode = capStream = null; S.sys.capturing = false; icons();
+}
+
+/* ---------- bridge (now playing from the OS) ---------- */
+async function poll() {
+  try {
+    const r = await fetch(BR + '/now', { cache: 'no-store' }); const j = await r.json();
+    const was = S.sys.title; S.sys.bridge = true;
+    Object.assign(S.sys, { title: j.title || '', artist: j.artist || '', album: j.album || '', playing: !!j.playing });
+    if (S.on && S.src === 0 && j.title && j.title !== was) { S.msg = ''; }
+  } catch (e) { S.sys.bridge = false; S.sys.title = S.sys.artist = S.sys.album = ''; S.sys.playing = false; }
+  setTimeout(poll, 1000);
+}
+const bridgeCmd = c => fetch(BR + '/cmd/' + c, { method: 'POST' }).catch(() => flash('NO BRIDGE'));
+poll();
+
+/* ---------- local files (USB) ---------- */
+function dec(a) {
+  const enc = a[0]; let d = a.subarray(1), label = 'utf-8';
+  if (enc === 0) label = 'iso-8859-1'; else if (enc === 1) label = (d[0] === 0xFE && d[1] === 0xFF) ? 'utf-16be' : 'utf-16le'; else if (enc === 2) label = 'utf-16be';
+  return new TextDecoder(label).decode(d).replace(/\0/g, ' ').replace(/^﻿/, '').trim();
+}
+async function readTags(file) {
+  const out = { file, url: URL.createObjectURL(file), title: file.name.replace(/\.[^.]+$/, ''), artist: '', album: '' };
+  try {
+    const buf = await file.slice(0, 400000).arrayBuffer(); const b = new Uint8Array(buf), v = new DataView(buf);
+    if (b[0] !== 0x49 || b[1] !== 0x44 || b[2] !== 0x33) return out;
+    const ver = b[3], ss = (b[6] & 127) << 21 | (b[7] & 127) << 14 | (b[8] & 127) << 7 | (b[9] & 127);
+    let p = 10; const end = Math.min(10 + ss, buf.byteLength);
+    while (p + 10 <= end) {
+      const id = String.fromCharCode(b[p], b[p + 1], b[p + 2], b[p + 3]); if (!/^[A-Z0-9]{4}$/.test(id)) break;
+      const fs = ver === 4 ? ((b[p + 4] & 127) << 21 | (b[p + 5] & 127) << 14 | (b[p + 6] & 127) << 7 | (b[p + 7] & 127)) : v.getUint32(p + 4);
+      p += 10; if (fs <= 0 || p + fs > buf.byteLength) break;
+      if (id === 'TIT2') out.title = dec(b.subarray(p, p + fs)) || out.title;
+      else if (id === 'TPE1') out.artist = dec(b.subarray(p, p + fs));
+      else if (id === 'TALB') out.album = dec(b.subarray(p, p + fs));
+      p += fs;
+    }
+  } catch (e) {}
+  return out;
+}
+$('#file').addEventListener('change', async e => {
+  const files = [...e.target.files].filter(f => f.type.startsWith('audio/') || /\.(mp3|m4a|aac|wav|flac|ogg|opus)$/i.test(f.name));
+  if (!files.length) return flash('NO DATA');
+  flash('READING', 4000);
+  const tracks = await Promise.all(files.map(readTags));
+  tracks.sort((a, b) => (a.album + a.file.name).localeCompare(b.album + b.file.name, undefined, { numeric: true }));
+  S.list.forEach(t => URL.revokeObjectURL(t.url));
+  S.list = tracks; S.src = 1; S.msg = ''; playIdx(0);
+  e.target.value = '';
+});
+function playIdx(i) {
+  if (!S.list.length) return;
+  S.idx = (i + S.list.length) % S.list.length; ensureCtx();
+  aud.src = S.list[S.idx].url; aud.play().catch(() => {}); mq.text = null; media();
+}
+function media() {
+  if (!('mediaSession' in navigator) || S.src !== 1) return; const t = S.list[S.idx]; if (!t) return;
+  navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: t.album });
+}
+aud.addEventListener('ended', () => nextTrack(true));
+aud.addEventListener('play', icons); aud.addEventListener('pause', icons);
+function nextTrack(auto) {
+  if (!S.list.length) return;
+  if (auto && S.repeat) return playIdx(S.idx);
+  if (S.shuffle) return playIdx(Math.floor(Math.random() * S.list.length));
+  if (auto && S.idx === S.list.length - 1 && !S.repeat) { aud.pause(); return; }
+  playIdx(S.idx + 1);
+}
+function albumJump(dir) {
+  if (S.src !== 1 || !S.list.length) return flash('NO ALBUM');
+  const cur = S.list[S.idx].album; let i = S.idx;
+  for (let n = 0; n < S.list.length; n++) { i = (i + dir + S.list.length) % S.list.length; if (S.list[i].album !== cur) break; }
+  if (dir < 0) { while (i > 0 && S.list[i - 1].album === S.list[i].album) i--; }
+  playIdx(i);
+}
+
+/* ---------- actions ---------- */
+function togglePlay() {
+  if (S.src === 0) { S.sys.bridge ? bridgeCmd('playpause') : flash('NO BRIDGE'); return; }
+  if (!S.list.length) return $('#file').click();
+  ensureCtx(); aud.paused ? aud.play() : aud.pause();
+}
+function skip(dir) {
+  if (S.src === 0) { S.sys.bridge ? bridgeCmd(dir > 0 ? 'next' : 'prev') : flash('NO BRIDGE'); return; }
+  if (!S.list.length) return flash('NO DEVICE');
+  if (dir > 0) nextTrack(false); else if (aud.currentTime > 3) aud.currentTime = 0; else playIdx(S.idx - 1);
+}
+function setSrc(n) {
+  S.src = n; mq.text = null;
+  if (n !== 1) aud.pause();
+  flash(SRC[n], 1400);
+  if (n === 0) { if (!S.sys.capturing) startCapture(); }
+  applyAudio(); icons();
+}
+function power(on) {
+  S.on = on;
+  if (!on) { aud.pause(); } else { flash('WELCOME', 1800); }
+  mq.text = null; applyAudio(); icons();
+}
+function vol(d) { S.mute = false; S.vol = Math.max(0, Math.min(50, S.vol + d)); applyAudio(); flash('VOL ' + S.vol, 1200); }
+function setEQ() { S.eq = (S.eq + 1) % EQS.length; applyAudio(); flash(EQS[S.eq][0], 1400); }
+
+const actions = {
+  src: () => setSrc((S.src + 1) % SRC.length),
+  pty: setEQ,
+  call: () => flash('NO PHONE'),
+  mode: () => { S.msg = ''; const d = new Date(); flash(String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'), 2500); },
+  knob: () => { S.mute = !S.mute; applyAudio(); flash(S.mute ? 'ATT' : 'VOL ' + S.vol, 1200); },
+  next: () => skip(1), prev: () => skip(-1),
+  dspl: () => { S.dspl = (S.dspl + 1) % 5; S.msg = ''; mq.text = null; flash(['TITLE', 'ARTIST', 'ALBUM', 'CLOCK', 'SPECTRUM'][S.dspl], 900); },
+  usb: () => $('#file').click(),
+  bass: () => { S.bass = !S.bass; applyAudio(); flash(S.bass ? 'EXTRA BASS' : 'BASS OFF', 1400); },
+  p1: () => albumJump(-1), p2: () => albumJump(1),
+  p3: () => { S.repeat = !S.repeat; flash(S.repeat ? 'REPEAT ON' : 'REPEAT OFF', 1200); },
+  p4: () => { S.shuffle = !S.shuffle; flash(S.shuffle ? 'SHUFFLE ON' : 'SHUFFLE OFF', 1200); },
+  p5: () => { S.sys.capturing ? (stopCapture(), flash('SHARE OFF')) : startCapture(); },
+  p6: togglePlay
+};
+
+let holdTimer = null, held = false;
+svg.addEventListener('pointerdown', e => {
+  const a = e.target.dataset && e.target.dataset.act;
+  held = false;
+  if (a === 'src') holdTimer = setTimeout(() => { held = true; power(!S.on); }, 800);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => svg.addEventListener(ev, () => clearTimeout(holdTimer)));
+svg.addEventListener('click', e => {
+  const a = e.target.dataset && e.target.dataset.act; if (!a) return;
+  if (held) { held = false; return; }
+  if (!S.on) { if (a === 'src') power(true); return; }
+  actions[a] && actions[a]();
+});
+// knob: wheel & drag
+svg.addEventListener('wheel', e => { if (!S.on) return; if (e.target.dataset.act === 'knob') { e.preventDefault(); vol(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
+let drag = null;
+svg.addEventListener('pointerdown', e => { if (e.target.dataset.act === 'knob') drag = { y: e.clientY, x: e.clientX, v: S.vol, moved: false }; });
+window.addEventListener('pointermove', e => {
+  if (!drag || !S.on) return; const dy = drag.y - e.clientY + (e.clientX - drag.x);
+  if (Math.abs(dy) > 4) { drag.moved = true; const nv = Math.max(0, Math.min(50, drag.v + Math.round(dy / 6))); if (nv !== S.vol) { S.mute = false; S.vol = nv; applyAudio(); flash('VOL ' + S.vol, 1200); } }
+});
+window.addEventListener('pointerup', () => { if (drag && drag.moved) { const k = drag; setTimeout(() => {}, 0); held = true; setTimeout(() => held = false, 0); } drag = null; });
+// keyboard
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const m = { ' ': 'p6', ArrowRight: 'next', ArrowLeft: 'prev', d: 'dspl', e: 'pty', b: 'bass', m: 'knob', s: 'src' }[e.key];
+  if (m) { e.preventDefault(); if (S.on || m === 'src') (S.on ? actions[m]() : power(true)); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); S.on && vol(1); }
+  if (e.key === 'ArrowDown') { e.preventDefault(); S.on && vol(-1); }
+});
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.setActionHandler('play', () => S.src === 1 && aud.play());
+  navigator.mediaSession.setActionHandler('pause', () => S.src === 1 && aud.pause());
+  navigator.mediaSession.setActionHandler('nexttrack', () => S.src === 1 && skip(1));
+  navigator.mediaSession.setActionHandler('previoustrack', () => S.src === 1 && skip(-1));
+}
+
+flash('WELCOME', 2200); icons(); tick();
+window.__S = S; // handy for debugging
+})();
+</script>
+</body>
+</html>
