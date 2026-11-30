@@ -1,0 +1,5 @@
+# READ-ONLY recon. Changes nothing. Shows what exists on the head unit so we
+# can tell which hardware/software variant you have.
+Message( "SDMEM exists: " & DirExists( "\SDMEM" ) & "   Windows dir exists: " & DirExists( "\Windows" ), "Recon 1/3" )
+Message( "AutoKit installed: " & FileExists( "\SDMEM\AutoKit\BIN\AutoKit.exe" ) & "   Total Commander: " & FileExists( "\SDMEM\TC\cecmd.exe" ), "Recon 2/3" )
+Message( "Photograph the Settings > About / version screens and send them. Then close this.", "Recon 3/3" )

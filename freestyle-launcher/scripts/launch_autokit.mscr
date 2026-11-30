@@ -1,0 +1,9 @@
+# Custom launcher: checks that AutoKit is present, then starts it.
+# Runs on the head unit through MortScript (Arthur.exe stub + this .mscr).
+AutoKit = "\SDMEM\AutoKit\BIN\AutoKit.exe"
+If ( FileExists( AutoKit ) )
+  WriteFile( "\SDMEM\launcher.log", "last start: " & AutoKit )
+  Run( AutoKit )
+Else
+  Message( "AutoKit not found at " & AutoKit & " - copy the AutoKit folder to \SDMEM first.", "CarPlay launcher" )
+EndIf

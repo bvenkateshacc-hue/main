@@ -1,0 +1,7 @@
+# Opens Total Commander for Windows CE so you can browse the head unit.
+Tc = "\SDMEM\TC\cecmd.exe"
+If ( FileExists( Tc ) )
+  Run( Tc )
+Else
+  Message( "Total Commander not found at " & Tc, "File manager" )
+EndIf
