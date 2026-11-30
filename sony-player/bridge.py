@@ -12,7 +12,7 @@ macOS:   Spotify / Music apps, or Spotify Web in Chrome/Brave/Edge/Arc/Safari
 Windows: pip install winsdk          (any app that shows in the media overlay)
 Use --demo to serve fake tracks for trying the UI.
 """
-import json, subprocess, sys, platform, time, asyncio
+import json, os, subprocess, sys, platform, time, asyncio
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = 8765
@@ -115,7 +115,11 @@ class H(BaseHTTPRequestHandler):
         self.end_headers(); self.wfile.write(body)
     def do_OPTIONS(self): self._send(204, b"")
     def do_GET(self):
-        if self.path.startswith("/now"):
+        if self.path in ("/", "/index.html"):          # serve the app itself, so the page and bridge share an origin
+            try: body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"), "rb").read()
+            except OSError: return self._send(404)
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers(); self.wfile.write(body)
+        elif self.path.startswith("/now"):
             try: d = demo_now() if DEMO else NOW()
             except Exception: d = dict(playing=False, title="", artist="", album="")
             self._send(200, json.dumps(d).encode())
@@ -131,5 +135,5 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     if not NOW and not DEMO: sys.exit(f"Unsupported OS: {OS}")
-    print(f"Now-playing bridge on http://127.0.0.1:{PORT}  ({'demo' if DEMO else OS})  Ctrl+C to stop")
+    print(f"Open the app at http://localhost:{PORT}\nNow-playing bridge on http://127.0.0.1:{PORT}  ({'demo' if DEMO else OS})  Ctrl+C to stop")
     ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
