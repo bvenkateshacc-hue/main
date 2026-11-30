@@ -1,0 +1,496 @@
+<title>Frame Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;800&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: full-height workbench. Dark-toned stage on the left, tabbed control panel on the right (stacks on phones). */
+:root{
+  --bg:#eef0f5; --panel:#ffffff; --stage:#dfe3ec; --fg:#161a26; --muted:#5d6579; --line:#d5d9e4;
+  --accent:#2f4bff; --accent-fg:#ffffff; --chip:#f1f3f8; --danger:#c8322f;
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1219; --panel:#171b26; --stage:#0b0d13; --fg:#e8ebf4; --muted:#98a0b6; --line:#2a3042;
+  --accent:#6f86ff; --accent-fg:#0b0f24; --chip:#212637; --danger:#ff7a76; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1219; --panel:#171b26; --stage:#0b0d13; --fg:#e8ebf4; --muted:#98a0b6; --line:#2a3042;
+  --accent:#6f86ff; --accent-fg:#0b0f24; --chip:#212637; --danger:#ff7a76; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:12px;padding-block:12px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:700 20px/1 var(--font-display);margin:0;letter-spacing:-.01em;margin-right:auto}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;font-weight:600;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.danger{color:var(--danger)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px}
+.stage{background:var(--stage);border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden}
+.stage.drag{outline:2px dashed var(--accent);outline-offset:-8px}
+canvas{touch-action:none;box-shadow:0 8px 40px rgba(0,0,0,.35);cursor:grab;display:block;border-radius:2px}
+canvas.grabbing{cursor:grabbing}
+.hint{position:absolute;left:12px;bottom:10px;right:12px;font-size:12px;color:var(--muted);pointer-events:none;text-align:center}
+.side{background:var(--panel);border-radius:12px;display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid var(--line)}
+.tabs{display:flex;gap:2px;padding:6px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{flex:1;border:0;background:none;padding:8px 10px;border-radius:8px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--chip);color:var(--fg)}
+.pane{padding:14px;overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+h2{font:700 12px/1 var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+.fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fmt{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:8px;min-width:0}
+.fmt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fmt i{flex:none;width:26px;height:26px;display:grid;place-items:center}
+.fmt i b{display:block;border:2px solid var(--muted);border-radius:2px}
+.fmt span{display:flex;flex-direction:column;min-width:0;font-size:12px;font-weight:600;line-height:1.25}
+.fmt small{color:var(--muted);font-weight:400}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.btn{flex:1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lab{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.field output{color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=color]{width:40px;height:32px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}
+select,textarea,input[type=text]{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%}
+textarea{resize:vertical;min-height:64px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--chip);padding:8px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.filt{border:2px solid transparent;background:none;padding:0;border-radius:8px;text-align:center;font-size:12px;font-weight:600}
+.filt canvas{width:100%;height:auto;aspect-ratio:1;box-shadow:none;border-radius:6px;cursor:pointer}
+.filt[aria-pressed="true"]{border-color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:4px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.check{display:flex;gap:8px;align-items:center;font-weight:500}
+.muted{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+.status{min-height:18px;font-size:12px;color:var(--muted)}
+.fallback{display:none;flex-direction:column;gap:8px}
+.fallback img{width:100%;border-radius:8px;border:1px solid var(--line)}
+@media (max-width:860px){
+  html,body{height:auto}
+  .app{height:auto}
+  main{display:flex;flex-direction:column}
+  .stage{height:62vh;min-height:340px;flex:none}
+  .side{min-height:420px}
+  .pane{overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <header>
+    <h1>Frame Studio</h1>
+    <button class="btn" id="open">Open photo</button>
+    <button class="btn danger" id="reset">Reset edits</button>
+    <button class="btn primary" id="saveTop">Save image</button>
+    <input type="file" id="file" accept="image/*" hidden>
+  </header>
+  <main>
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-label="Photo preview. Drag to move the photo, scroll or pinch to zoom."></canvas>
+      <div class="hint" id="hint">Drag to move the photo. Scroll or pinch to zoom. Drop a photo here to replace it.</div>
+    </div>
+    <section class="side">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" data-tab="format" aria-selected="true">Format</button>
+        <button class="tab" role="tab" data-tab="adjust" aria-selected="false">Adjust</button>
+        <button class="tab" role="tab" data-tab="filters" aria-selected="false">Filters</button>
+        <button class="tab" role="tab" data-tab="text" aria-selected="false">Text</button>
+        <button class="tab" role="tab" data-tab="export" aria-selected="false">Export</button>
+      </div>
+
+      <div class="pane" data-pane="format">
+        <h2>Post size</h2>
+        <div class="fmts" id="fmts"></div>
+        <h2>Photo</h2>
+        <div class="seg" id="mode">
+          <button data-mode="fill" aria-pressed="true">Fill frame</button>
+          <button data-mode="fit" aria-pressed="false">Fit inside</button>
+        </div>
+        <div class="field"><label for="zoom">Zoom <output id="zoomOut">100%</output></label>
+          <input type="range" id="zoom" min="100" max="400" value="100"></div>
+        <div class="row">
+          <button class="btn" id="rotL">Rotate left</button>
+          <button class="btn" id="rotR">Rotate right</button>
+          <button class="btn" id="flip">Flip</button>
+          <button class="btn" id="center">Re-center</button>
+        </div>
+        <div class="row" id="bgRow"><span class="lab" style="flex:1">Background behind photo</span><input type="color" id="bg" value="#111111" aria-label="Background colour"></div>
+      </div>
+
+      <div class="pane" data-pane="adjust" hidden>
+        <div id="sliders" style="display:flex;flex-direction:column;gap:12px"></div>
+        <button class="btn" id="resetAdj">Reset adjustments</button>
+      </div>
+
+      <div class="pane" data-pane="filters" hidden>
+        <h2>One-tap looks</h2>
+        <div class="filters" id="filters"></div>
+        <p class="muted">A look sets the sliders in Adjust, so you can fine-tune it afterwards.</p>
+      </div>
+
+      <div class="pane" data-pane="text" hidden>
+        <button class="btn primary" id="addText">Add text</button>
+        <div class="chips" id="textList"></div>
+        <div id="textCtl" hidden style="display:flex;flex-direction:column;gap:12px">
+          <div class="field"><label for="tText">Text</label><textarea id="tText"></textarea></div>
+          <div class="field"><label for="tFont">Font</label>
+            <select id="tFont">
+              <option>Inter</option><option>Anton</option><option>Playfair Display</option>
+              <option>Caveat</option><option>Space Grotesk</option>
+            </select></div>
+          <div class="field"><label for="tSize">Size <output id="tSizeOut"></output></label>
+            <input type="range" id="tSize" min="2" max="30" step="0.5"></div>
+          <div class="row"><span class="lab" style="flex:1">Colour</span><input type="color" id="tColor" aria-label="Text colour"></div>
+          <label class="check"><input type="checkbox" id="tBold"> Bold</label>
+          <label class="check"><input type="checkbox" id="tShadow"> Soft shadow</label>
+          <button class="btn danger" id="delText">Delete this text</button>
+        </div>
+        <p class="muted" id="textHint">Drag text on the photo to place it.</p>
+      </div>
+
+      <div class="pane" data-pane="export" hidden>
+        <div class="field"><label for="fname">File name</label><input type="text" id="fname" value="my-post"></div>
+        <div class="field"><label for="ffmt">Format</label>
+          <select id="ffmt"><option value="png">PNG (sharpest)</option><option value="jpg">JPG (smaller)</option><option value="webp">WebP (smallest)</option></select></div>
+        <div class="field"><label for="fq">Quality <output id="fqOut">92%</output></label>
+          <input type="range" id="fq" min="50" max="100" value="92"></div>
+        <p class="muted" id="sizeInfo"></p>
+        <button class="btn primary" id="saveBtn">Save image</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="fallback" id="fallback"><p class="muted">Saving is not available in this view. Press and hold, or right-click, the image to save it.</p><img id="fbImg" alt="Finished image"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cv=$('#cv'), ctx=cv.getContext('2d',{willReadFrequently:true});
+
+const FORMATS=[
+  {id:'ig-portrait',name:'Instagram post',sub:'4:5 · 1080×1350',w:1080,h:1350},
+  {id:'ig-square',name:'Square post',sub:'1:1 · 1080×1080',w:1080,h:1080},
+  {id:'story',name:'Story / Reel / TikTok',sub:'9:16 · 1080×1920',w:1080,h:1920},
+  {id:'pin',name:'Pinterest pin',sub:'2:3 · 1000×1500',w:1000,h:1500},
+  {id:'fb',name:'Facebook post',sub:'1.91:1 · 1200×630',w:1200,h:630},
+  {id:'x',name:'X / Twitter post',sub:'16:9 · 1600×900',w:1600,h:900},
+  {id:'li',name:'LinkedIn post',sub:'1.91:1 · 1200×627',w:1200,h:627},
+  {id:'yt',name:'YouTube thumbnail',sub:'16:9 · 1280×720',w:1280,h:720},
+  {id:'orig',name:'Original shape',sub:'Keeps your photo size',orig:true}
+];
+const ZERO={exposure:0,contrast:0,saturation:0,warmth:0,tint:0,fade:0,vignette:0,grain:0};
+const SLIDERS=[
+  ['exposure','Brightness',-100,100],['contrast','Contrast',-100,100],['saturation','Colour',-100,100],
+  ['warmth','Warmth',-100,100],['tint','Tint',-100,100],['fade','Fade',0,100],
+  ['vignette','Vignette',0,100],['grain','Grain',0,100]
+];
+const LOOKS={
+  Original:{},
+  Vivid:{exposure:5,contrast:15,saturation:35},
+  Pop:{exposure:8,contrast:25,saturation:55},
+  Warm:{exposure:5,saturation:10,warmth:35,fade:8},
+  Golden:{exposure:8,contrast:10,saturation:15,warmth:50,vignette:25},
+  Cool:{contrast:8,warmth:-30,tint:-5},
+  Fade:{contrast:-10,saturation:-15,warmth:8,fade:40},
+  Matte:{contrast:10,saturation:-10,tint:10,fade:30},
+  Film:{saturation:-8,warmth:15,fade:18,vignette:20,grain:40},
+  Mono:{contrast:15,saturation:-100},
+  Noir:{exposure:-10,contrast:40,saturation:-100,vignette:45,grain:20}
+};
+
+const S={src:null,fmt:FORMATS[0],zoom:1,panX:0,panY:0,rot:0,flip:false,mode:'fill',bg:'#111111',
+  adj:{...ZERO},look:'Original',texts:[],sel:null,nextId:1};
+
+/* ---------- source image ---------- */
+function setSource(c){
+  S.src=c; S.zoom=1; S.panX=0; S.panY=0; S.rot=0; S.flip=false;
+  buildThumbs(); syncUI(); layout(); render();
+}
+function loadFile(f){
+  if(!f||!f.type.startsWith('image/')){say('That file is not a photo this browser can open.');return}
+  const url=URL.createObjectURL(f), im=new Image();
+  im.onload=()=>{
+    const k=Math.min(1,3200/Math.max(im.naturalWidth,im.naturalHeight));
+    const c=document.createElement('canvas'); c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
+    $('#fname').value=(f.name.replace(/\.[^.]+$/,'')||'photo')+'-edit';
+    setSource(c); say('');
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);say('This photo format cannot be opened here. Try a JPG or PNG.')};
+  im.src=url;
+}
+function sampleImage(){
+  const c=document.createElement('canvas'); c.width=1600; c.height=1200; const g=c.getContext('2d');
+  let gr=g.createLinearGradient(0,0,0,1200);
+  gr.addColorStop(0,'#2b2a63');gr.addColorStop(.45,'#c8567a');gr.addColorStop(.7,'#f5a35f');gr.addColorStop(1,'#ffd9a0');
+  g.fillStyle=gr; g.fillRect(0,0,1600,1200);
+  let rg=g.createRadialGradient(1050,720,10,1050,720,420);
+  rg.addColorStop(0,'rgba(255,240,200,1)');rg.addColorStop(.25,'rgba(255,200,130,.6)');rg.addColorStop(1,'rgba(255,170,100,0)');
+  g.fillStyle=rg; g.fillRect(0,0,1600,1200);
+  g.fillStyle='#fff3d2'; g.beginPath(); g.arc(1050,720,95,0,7); g.fill();
+  const hills=[['#5a3a6b',760,.0035,90],['#3b2a5a',860,.005,110],['#241a43',960,.0042,130],['#150f2c',1060,.006,90]];
+  hills.forEach(([col,y,f,a],i)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,1200);
+    for(let x=0;x<=1600;x+=16){g.lineTo(x,y+Math.sin(x*f+i*2)*a+Math.sin(x*f*2.3+i)*a*.35)}
+    g.lineTo(1600,1200);g.closePath();g.fill()});
+  g.fillStyle='rgba(255,255,255,.85)';
+  for(let i=0;i<70;i++){const x=(i*397)%1600,y=(i*181)%420;g.fillRect(x,y,2,2)}
+  return c;
+}
+
+/* ---------- geometry ---------- */
+function orient(){const odd=S.rot%2;return{w:odd?S.src.height:S.src.width,h:odd?S.src.width:S.src.height}}
+function outSize(){
+  if(S.fmt.orig){const o=orient(),k=Math.min(1,2160/Math.max(o.w,o.h));return{w:Math.round(o.w*k),h:Math.round(o.h*k)}}
+  return{w:S.fmt.w,h:S.fmt.h};
+}
+function scaleFor(W,H){const o=orient();const base=S.mode==='fill'?Math.max(W/o.w,H/o.h):Math.min(W/o.w,H/o.h);return base*S.zoom}
+function clampPan(W,H){
+  if(S.mode!=='fill')return;
+  const o=orient(),k=scaleFor(W,H),mx=Math.max(0,(o.w*k-W)/2),my=Math.max(0,(o.h*k-H)/2);
+  S.panX=Math.max(-mx,Math.min(mx,S.panX)); S.panY=Math.max(-my,Math.min(my,S.panY));
+}
+
+/* ---------- pixel effects ---------- */
+function effects(g,W,H,a){
+  if(a.exposure||a.contrast||a.saturation||a.warmth||a.tint||a.fade||a.grain){
+    const id=g.getImageData(0,0,W,H),d=id.data;
+    const ex=Math.pow(2,a.exposure/100*1.2),ct=1+a.contrast/100,sat=1+a.saturation/100,
+      wr=a.warmth*.35,tg=a.tint*.25,fk=a.fade/100*.3,gn=a.grain/100*45;
+    for(let i=0;i<d.length;i+=4){
+      let r=d[i]*ex+wr,gg=d[i+1]*ex-tg,b=d[i+2]*ex-wr;
+      const l=.299*r+.587*gg+.114*b;
+      r=l+(r-l)*sat;gg=l+(gg-l)*sat;b=l+(b-l)*sat;
+      r=(r-128)*ct+128;gg=(gg-128)*ct+128;b=(b-128)*ct+128;
+      if(fk){r=r*(1-fk)+110*fk;gg=gg*(1-fk)+110*fk;b=b*(1-fk)+110*fk}
+      if(gn){const n=((Math.imul(i>>2,2654435761)>>>24)-128)/128*gn;r+=n;gg+=n;b+=n}
+      d[i]=r;d[i+1]=gg;d[i+2]=b;
+    }
+    g.putImageData(id,0,0);
+  }
+  if(a.vignette){
+    const m=Math.min(W,H),rg=g.createRadialGradient(W/2,H/2,m*.3,W/2,H/2,Math.hypot(W,H)/2);
+    rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,'rgba(0,0,0,'+(a.vignette/100*.85)+')');
+    g.fillStyle=rg;g.fillRect(0,0,W,H);
+  }
+}
+
+/* ---------- text ---------- */
+function fontStr(t,W){return(t.bold?'800 ':'500 ')+Math.round(t.size/100*W)+'px "'+t.font+'", sans-serif'}
+function textBox(g,W,H,t){
+  g.font=fontStr(t,W);
+  const px=t.size/100*W,lh=px*1.15,lines=t.text.split('\n');
+  let w=0;lines.forEach(l=>{w=Math.max(w,g.measureText(l).width)});
+  const h=lh*lines.length,cx=t.x*W,cy=t.y*H;
+  return{lines,px,lh,w,h,x:cx-w/2,y:cy-h/2,cx,cy};
+}
+function drawText(g,W,H,t,selected,k){
+  g.save();g.font=fontStr(t,W);g.textAlign='center';g.textBaseline='middle';
+  const b=textBox(g,W,H,t);
+  if(t.shadow){g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=b.px*.18;g.shadowOffsetY=b.px*.05}
+  g.fillStyle=t.color;
+  b.lines.forEach((l,i)=>g.fillText(l,b.cx,b.cy+(i-(b.lines.length-1)/2)*b.lh));
+  g.restore();
+  if(selected){
+    g.save();g.strokeStyle='#4f8bff';g.lineWidth=2*k;g.setLineDash([6*k,5*k]);
+    g.strokeRect(b.x-8*k,b.y-6*k,b.w+16*k,b.h+12*k);g.restore();
+  }
+}
+
+/* ---------- render ---------- */
+let raf=0;
+function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+function render(exporting){
+  if(!S.src)return;
+  const{w:W,h:H}=outSize();
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;layout()}
+  clampPan(W,H);
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle=S.bg;ctx.fillRect(0,0,W,H);
+  const k=scaleFor(W,H);
+  ctx.save();ctx.translate(W/2+S.panX,H/2+S.panY);ctx.rotate(S.rot*Math.PI/2);
+  ctx.scale(S.flip?-k:k,k);ctx.imageSmoothingQuality='high';
+  ctx.drawImage(S.src,-S.src.width/2,-S.src.height/2);ctx.restore();
+  effects(ctx,W,H,S.adj);
+  const css=W/(cv.clientWidth||W);
+  S.texts.forEach(t=>drawText(ctx,W,H,t,!exporting&&t.id===S.sel,css));
+  $('#sizeInfo').textContent='Saves at '+W+' × '+H+' pixels.';
+}
+function layout(){
+  const st=$('#stage'),{w:W,h:H}=outSize(),pad=24;
+  const aw=st.clientWidth-pad*2,ah=st.clientHeight-pad*2-14;
+  if(aw<=0||ah<=0)return;
+  const k=Math.min(aw/W,ah/H);
+  cv.style.width=Math.floor(W*k)+'px';cv.style.height=Math.floor(H*k)+'px';
+}
+new ResizeObserver(()=>{layout();schedule()}).observe($('#stage'));
+
+/* ---------- pointer: drag photo / text, pinch ---------- */
+const ptrs=new Map();let drag=null,pinch=null;
+function toCanvas(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height,k:cv.width/r.width}}
+function hitText(p){
+  for(let i=S.texts.length-1;i>=0;i--){
+    const b=textBox(ctx,cv.width,cv.height,S.texts[i]),m=10*p.k;
+    if(p.x>=b.x-m&&p.x<=b.x+b.w+m&&p.y>=b.y-m&&p.y<=b.y+b.h+m)return S.texts[i];
+  }return null;
+}
+cv.addEventListener('pointerdown',e=>{
+  cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,e);
+  if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:S.zoom};drag=null;return}
+  const p=toCanvas(e),t=hitText(p);
+  if(t){selectText(t.id);drag={type:'text',t,dx:t.x*cv.width-p.x,dy:t.y*cv.height-p.y}}
+  else{if(S.sel){S.sel=null;syncText()}drag={type:'img',x:p.x,y:p.y,px:S.panX,py:S.panY}}
+  cv.classList.add('grabbing');schedule();
+});
+cv.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,e);
+  if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()];setZoom(pinch.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch.d);return}
+  if(!drag)return;const p=toCanvas(e);
+  if(drag.type==='text'){drag.t.x=Math.max(0,Math.min(1,(p.x+drag.dx)/cv.width));drag.t.y=Math.max(0,Math.min(1,(p.y+drag.dy)/cv.height))}
+  else{S.panX=drag.px+(p.x-drag.x);S.panY=drag.py+(p.y-drag.y)}
+  schedule();
+});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){drag=null;cv.classList.remove('grabbing')}}
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+cv.addEventListener('wheel',e=>{e.preventDefault();setZoom(S.zoom*Math.exp(-e.deltaY*.0015))},{passive:false});
+function setZoom(z){
+  const min=S.mode==='fill'?1:.3;S.zoom=Math.max(min,Math.min(4,z));
+  $('#zoom').value=Math.round(S.zoom*100);$('#zoomOut').textContent=Math.round(S.zoom*100)+'%';schedule();
+}
+
+/* ---------- UI wiring ---------- */
+function say(m){$('#status').textContent=m}
+function syncUI(){
+  $$('.fmt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===S.fmt.id)));
+  $$('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));
+  const z=$('#zoom');z.min=S.mode==='fill'?100:30;z.value=Math.round(S.zoom*100);$('#zoomOut').textContent=Math.round(S.zoom*100)+'%';
+  SLIDERS.forEach(([k])=>{$('#adj-'+k).value=S.adj[k];$('#out-'+k).textContent=S.adj[k]});
+  $$('.filt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===S.look)));
+  $('#bg').value=S.bg;syncText();
+}
+FORMATS.forEach(f=>{
+  const b=document.createElement('button');b.className='fmt';b.dataset.id=f.id;
+  const r=f.orig?1:f.w/f.h,bw=r>=1?24:Math.round(24*r),bh=r>=1?Math.round(24/r):24;
+  const i=document.createElement('i'),bx=document.createElement('b');bx.style.width=bw+'px';bx.style.height=bh+'px';i.append(bx);
+  const s=document.createElement('span');s.textContent=f.name;const sm=document.createElement('small');sm.textContent=f.sub;s.append(sm);
+  b.append(i,s);
+  b.onclick=()=>{S.fmt=f;S.panX=S.panY=0;syncUI();layout();render()};
+  $('#fmts').append(b);
+});
+$$('#mode button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;if(S.mode==='fill'&&S.zoom<1)S.zoom=1;S.panX=S.panY=0;syncUI();render()});
+$('#zoom').oninput=e=>setZoom(e.target.value/100);
+$('#rotL').onclick=()=>{S.rot=(S.rot+3)%4;S.panX=S.panY=0;layout();render()};
+$('#rotR').onclick=()=>{S.rot=(S.rot+1)%4;S.panX=S.panY=0;layout();render()};
+$('#flip').onclick=()=>{S.flip=!S.flip;render()};
+$('#center').onclick=()=>{S.panX=S.panY=0;render()};
+$('#bg').oninput=e=>{S.bg=e.target.value;schedule()};
+
+SLIDERS.forEach(([k,label,min,max])=>{
+  const f=document.createElement('div');f.className='field';
+  f.innerHTML='<label for="adj-'+k+'">'+label+' <output id="out-'+k+'">0</output></label><input type="range" id="adj-'+k+'" min="'+min+'" max="'+max+'" value="0">';
+  $('#sliders').append(f);
+  const inp=f.querySelector('input');
+  inp.oninput=()=>{S.adj[k]=+inp.value;$('#out-'+k).textContent=inp.value;S.look='';$$('.filt').forEach(b=>b.setAttribute('aria-pressed','false'));schedule()};
+  inp.ondblclick=()=>{inp.value=0;inp.oninput()};
+});
+$('#resetAdj').onclick=()=>{S.adj={...ZERO};S.look='Original';syncUI();render()};
+
+function buildThumbs(){
+  const box=$('#filters');box.innerHTML='';
+  Object.keys(LOOKS).forEach(name=>{
+    const b=document.createElement('button');b.className='filt';b.dataset.look=name;
+    const c=document.createElement('canvas');c.width=c.height=120;const g=c.getContext('2d',{willReadFrequently:true});
+    const k=Math.max(120/S.src.width,120/S.src.height);
+    g.drawImage(S.src,(120-S.src.width*k)/2,(120-S.src.height*k)/2,S.src.width*k,S.src.height*k);
+    effects(g,120,120,{...ZERO,...LOOKS[name]});
+    const l=document.createElement('div');l.textContent=name;b.append(c,l);
+    b.onclick=()=>{S.adj={...ZERO,...LOOKS[name]};S.look=name;syncUI();render()};
+    box.append(b);
+  });
+}
+
+/* tabs */
+$$('.tab').forEach(t=>t.onclick=()=>{
+  $$('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));
+  $$('.pane').forEach(p=>p.hidden=p.dataset.pane!==t.dataset.tab);
+});
+
+/* text layers */
+function cur(){return S.texts.find(t=>t.id===S.sel)||null}
+function selectText(id){S.sel=id;syncText();const t=cur();if(t)ensureFont(t.font).then(schedule)}
+function ensureFont(f){return document.fonts?Promise.all([document.fonts.load('500 40px "'+f+'"'),document.fonts.load('800 40px "'+f+'"')]).catch(()=>{}):Promise.resolve()}
+function syncText(){
+  const t=cur(),ctl=$('#textCtl');ctl.hidden=!t;ctl.style.display=t?'flex':'none';
+  $('#textHint').hidden=!!t&&false;
+  const list=$('#textList');list.innerHTML='';
+  S.texts.forEach(x=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',String(x.id===S.sel));
+    b.textContent=x.text.split('\n')[0]||'(empty)';b.onclick=()=>selectText(x.id);list.append(b)});
+  if(t){$('#tText').value=t.text;$('#tFont').value=t.font;$('#tSize').value=t.size;$('#tSizeOut').textContent=t.size+'%';
+    $('#tColor').value=t.color;$('#tBold').checked=t.bold;$('#tShadow').checked=t.shadow}
+}
+$('#addText').onclick=()=>{
+  const t={id:S.nextId++,text:'Your caption here',x:.5,y:.5,size:7,font:'Inter',color:'#ffffff',bold:true,shadow:true};
+  S.texts.push(t);selectText(t.id);schedule();
+  $$('.tab').find(x=>x.dataset.tab==='text').click();
+};
+function bindText(id,ev,fn){$(id).addEventListener(ev,e=>{const t=cur();if(!t)return;fn(t,e.target);syncTextChip();schedule()})}
+function syncTextChip(){const t=cur();if(!t)return;const i=S.texts.indexOf(t);const c=$('#textList').children[i];if(c)c.textContent=t.text.split('\n')[0]||'(empty)'}
+bindText('#tText','input',(t,el)=>{t.text=el.value});
+bindText('#tFont','change',(t,el)=>{t.font=el.value;ensureFont(t.font).then(schedule)});
+bindText('#tSize','input',(t,el)=>{t.size=+el.value;$('#tSizeOut').textContent=el.value+'%'});
+bindText('#tColor','input',(t,el)=>{t.color=el.value});
+bindText('#tBold','change',(t,el)=>{t.bold=el.checked});
+bindText('#tShadow','change',(t,el)=>{t.shadow=el.checked});
+$('#delText').onclick=()=>{S.texts=S.texts.filter(t=>t.id!==S.sel);S.sel=null;syncText();schedule()};
+
+/* open / drop / reset */
+$('#open').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value=''};
+const stage=$('#stage');
+['dragenter','dragover'].forEach(n=>stage.addEventListener(n,e=>{e.preventDefault();stage.classList.add('drag')}));
+['dragleave','drop'].forEach(n=>stage.addEventListener(n,e=>{e.preventDefault();stage.classList.remove('drag')}));
+stage.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)loadFile(f)});
+$('#reset').onclick=()=>{S.zoom=1;S.panX=S.panY=0;S.rot=0;S.flip=false;S.mode='fill';S.adj={...ZERO};S.look='Original';S.texts=[];S.sel=null;S.bg='#111111';syncUI();layout();render()};
+
+/* export */
+$('#fq').oninput=e=>{$('#fqOut').textContent=e.target.value+'%'};
+$('#ffmt').onchange=()=>{$('#fq').disabled=$('#ffmt').value==='png'};
+async function save(){
+  const fmt=$('#ffmt').value,mime={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt];
+  render(true);
+  const blob=await new Promise(r=>cv.toBlob(r,mime,$('#fq').value/100));
+  render(false);
+  if(!blob){say('Could not create the image. Try PNG.');return}
+  const name=($('#fname').value.trim().replace(/[^\w\- ]+/g,'')||'my-post')+'.'+fmt;
+  let dl=null;try{dl=window.claude&&await window.claude.use('downloads')}catch(e){}
+  if(!dl){showFallback(blob);return}
+  try{await dl.save({filename:name,data:blob});say('Saved '+name+'.')}
+  catch(err){
+    if(err&&err.code==='declined')say('Save cancelled.');
+    else if(err&&err.code==='rate_limited')say('Wait a moment, then press Save again.');
+    else showFallback(blob);
+  }
+}
+function showFallback(blob){
+  const fb=$('#fallback'),im=$('#fbImg');if(im.dataset.u)URL.revokeObjectURL(im.dataset.u);
+  const u=URL.createObjectURL(blob);im.dataset.u=u;im.src=u;fb.style.display='flex';say('');
+}
+$('#saveBtn').onclick=save;
+$('#saveTop').onclick=()=>{$$('.tab').find(x=>x.dataset.tab==='export').click();save()};
+
+/* start with a working example */
+(async()=>{
+  await ensureFont('Inter');
+  S.texts.push({id:S.nextId++,text:'Golden hour',x:.5,y:.78,size:9,font:'Playfair Display',color:'#ffffff',bold:true,shadow:true});
+  setSource(sampleImage());
+  ensureFont('Playfair Display').then(schedule);
+})();
+})();
+</script>
