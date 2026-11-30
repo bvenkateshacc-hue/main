@@ -4,6 +4,16 @@ Own scripts + build script for the Windows CE FlyAudio "Map Update" method
 (upstream: https://github.com/typlo-gh/Ford-WINCE-Autokit, pinned in `build.sh`).
 Only works if your head unit is the **Windows CE** type. Unverified for the BS6 Freestyle.
 
+## What I need from you (in this order)
+1. Photo of the whole head unit screen at the home page (shows screen size and look).
+2. Photo of Settings > General (is there **Map Update** and **Map Path**? yes/no).
+3. Photo of Settings > About / version / system info, if any exists.
+4. Photo of the current **Map Path** value. Do not change it yet.
+5. Name of the navigation app (MapmyIndia or other) and the car's build month/year (door sticker).
+6. Which dongle you have or plan to buy (Carlinkit CPC200-CCPM or CCPA; check the label).
+7. Does the car's USB port work with a pen drive today? yes/no.
+8. Only after I confirm: run the recon step below and send a photo of each message.
+
 ## What is ours vs. upstream
 - Ours: `scripts/*.mscr` (launcher, file-manager launcher, read-only recon), `build.sh`.
 - Upstream, fetched at build time, not stored here: AutoKit (Carlinkit), MortScript, Total Commander, NaviMaps.
