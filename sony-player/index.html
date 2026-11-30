@@ -4,30 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DSX-A410BT Now Playing</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-  :root{ --red:#ff2d2d; --lcd:#f4ecd4; --bg:#0d0e11; --ink:#c8cad0; }
+  :root{ --red:#ff2d2d; --lcd:#f6eed6; --bg:#0d0e11; --ink:#c8cad0; }
   *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%;background:radial-gradient(1200px 600px at 50% 30%,#23262d,#0d0e11 70%) fixed;color:var(--ink);
+  html,body{margin:0;min-height:100%;background:radial-gradient(1200px 600px at 50% 25%,#2a2d35,#0d0e11 72%) fixed;color:var(--ink);
     font:14px/1.5 system-ui,Segoe UI,Roboto,Arial,sans-serif}
   main{max-width:1460px;margin:0 auto;padding:4vh 2vw 6vh}
-  #unit{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  #unit{display:block;width:100%;height:auto;filter:drop-shadow(0 34px 38px rgba(0,0,0,.65));user-select:none;-webkit-user-select:none;touch-action:manipulation}
   .hit{fill:rgba(255,255,255,0);cursor:pointer;stroke:none}
-  .hit:hover{fill:rgba(255,255,255,.04)}
-  .hit:active{fill:rgba(255,255,255,.14)}
+  .hit:hover{fill:rgba(255,255,255,.035)}
+  .hit:active{fill:rgba(0,0,0,.28)}
   .lab{font:600 17px Arial,Helvetica,sans-serif;fill:#c4c6cc;pointer-events:none}
   .red{fill:var(--red);filter:url(#glow)}
   .num{font:700 24px Arial,Helvetica,sans-serif;fill:var(--red);filter:url(#glow);pointer-events:none;text-anchor:middle}
   .small{font:600 14px Arial,Helvetica,sans-serif;fill:#b8bac0;pointer-events:none;text-anchor:middle}
-  .ch{font:400 82px 'Share Tech Mono',Consolas,'Courier New',monospace;text-anchor:middle;fill:var(--lcd);pointer-events:none}
-  .ghostch{fill:#fff;opacity:.055}
-  #lcdChars .ch{filter:url(#lcdglow)}
+  .seg{fill:rgba(255,255,255,.035)}
+  .seg.on{fill:var(--lcd)}
+  #lcdChars{filter:url(#lcdglow);transition:opacity .2s}
   .ico{fill:none;stroke:var(--lcd);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.1;transition:opacity .15s}
   .ico.on{opacity:1;filter:url(#lcdglow)}
   .ico.fill{fill:var(--lcd)}
-  .off #lcdChars,.off #bars,.off #lcdIcons{display:none}
-  .off .red,.off .num{opacity:.9}
+  .off #bars,.off #lcdIcons{display:none}
+  .off #lcdChars{opacity:.38}
   .panel{margin:3vh auto 0;max-width:1100px;display:grid;gap:14px}
   .status{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;font-size:13px}
   .pill{padding:3px 10px;border:1px solid #2f323a;border-radius:99px;background:#15171c}
@@ -38,7 +36,6 @@
   summary{cursor:pointer;color:#fff}
   code,kbd{background:#1c1f26;padding:1px 6px;border-radius:5px;font-size:12.5px}
   ul{margin:8px 0;padding-left:20px} li{margin:3px 0}
-  @media (max-width:640px){ .status{font-size:12px} }
 </style>
 </head>
 <body>
@@ -46,71 +43,99 @@
 <svg id="unit" viewBox="0 0 1452 445" role="application" aria-label="Sony DSX-A410BT style head unit">
   <defs>
     <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4b4d52"/><stop offset=".12" stop-color="#2d2e32"/><stop offset=".85" stop-color="#1d1e21"/><stop offset="1" stop-color="#0f1011"/>
+      <stop offset="0" stop-color="#76787e"/><stop offset=".04" stop-color="#4a4c51"/><stop offset=".5" stop-color="#2b2c30"/><stop offset=".92" stop-color="#18191b"/><stop offset="1" stop-color="#0a0a0b"/>
     </linearGradient>
-    <linearGradient id="panelg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121214"/><stop offset="1" stop-color="#070708"/></linearGradient>
+    <pattern id="brush" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/><rect y="2" width="4" height=".6" fill="#000" opacity=".12"/></pattern>
+    <linearGradient id="panelg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16171a"/><stop offset=".5" stop-color="#0d0d0f"/><stop offset="1" stop-color="#060607"/></linearGradient>
     <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse">
-      <rect width="8" height="8" fill="#141415"/><rect width="4" height="4" fill="#2b2c2e"/><rect x="4" y="4" width="4" height="4" fill="#2b2c2e"/>
+      <rect width="8" height="8" fill="#0f0f10"/>
+      <rect width="4" height="4" fill="#26272a"/><rect x="4" y="4" width="4" height="4" fill="#26272a"/>
+      <rect x="4" width="4" height="4" fill="#17171a"/><rect y="4" width="4" height="4" fill="#17171a"/>
+      <path d="M0,0 L8,8 M8,0 L0,8" stroke="#000" stroke-opacity=".25" stroke-width=".6"/>
     </pattern>
-    <radialGradient id="knobg" cx=".38" cy=".32" r=".9"><stop offset="0" stop-color="#4d4d50"/><stop offset=".6" stop-color="#2a2a2c"/><stop offset="1" stop-color="#18181a"/></radialGradient>
-    <linearGradient id="knobring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5b5f"/><stop offset=".5" stop-color="#0e0e0f"/><stop offset="1" stop-color="#3a3b3e"/></linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0b"/><stop offset=".55" stop-color="#17181b"/><stop offset=".56" stop-color="#202226"/><stop offset="1" stop-color="#16171a"/></linearGradient>
-    <linearGradient id="usbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55575c"/><stop offset=".4" stop-color="#26272a"/><stop offset="1" stop-color="#101012"/></linearGradient>
-    <linearGradient id="bassg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4040"/><stop offset="1" stop-color="#d11414"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".02"/><stop offset=".7" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <path id="cTL" d="M72,58 Q72,52 80,52 H170 L215,112 L200,128 H72 Z"/>
+    <path id="cBL" d="M72,300 H190 L240,365 L225,392 H80 Q72,392 72,384 Z"/>
+    <path id="cTR" d="M1210,52 H1335 Q1363,52 1363,80 V200 H1262 L1210,125 Z"/>
+    <path id="cBR" d="M1262,262 H1363 V365 Q1363,392 1335,392 H1250 L1200,325 Z"/>
+    <radialGradient id="knobg" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#58585c"/><stop offset=".5" stop-color="#2d2d30"/><stop offset="1" stop-color="#151517"/></radialGradient>
+    <linearGradient id="knobring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a8b90"/><stop offset=".25" stop-color="#2a2a2d"/><stop offset=".55" stop-color="#050506"/><stop offset=".8" stop-color="#3a3b3f"/><stop offset="1" stop-color="#6a6b70"/></linearGradient>
+    <linearGradient id="spec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .62  0 0 0 0 .62  0 0 0 0 .65  0 0 0 1.1 -.42"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <linearGradient id="btn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b40"/><stop offset=".25" stop-color="#232427"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient>
+    <linearGradient id="rubber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2c2f"/><stop offset="1" stop-color="#121214"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050506"/><stop offset=".6" stop-color="#121316"/><stop offset=".61" stop-color="#1c1e22"/><stop offset="1" stop-color="#101114"/></linearGradient>
+    <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="usbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6c72"/><stop offset=".35" stop-color="#2d2e32"/><stop offset="1" stop-color="#0e0e10"/></linearGradient>
+    <linearGradient id="bassg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a5a"/><stop offset=".5" stop-color="#e41f1f"/><stop offset="1" stop-color="#a30c0c"/></linearGradient>
+    <clipPath id="dispclip"><path d="M470,75 H1030 L1080,125 V300 Q1080,312 1068,312 H432 Q420,312 420,300 V125 Z"/></clipPath>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="lcdglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="lcdglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>
     <clipPath id="lcdclip"><rect x="440" y="205" width="570" height="90"/></clipPath>
   </defs>
 
   <!-- body -->
   <rect x="0" y="0" width="1452" height="445" rx="42" fill="url(#bezel)"/>
-  <rect x="2" y="2" width="1448" height="441" rx="40" fill="none" stroke="#6a6c72" stroke-opacity=".5" stroke-width="2"/>
-  <path d="M95,35 H1340 Q1385,35 1385,80 V365 Q1385,410 1340,410 H95 Q50,410 50,365 V80 Q50,35 95,35 Z" fill="url(#panelg)" stroke="#000" stroke-width="3"/>
+  <rect x="0" y="0" width="1452" height="445" rx="42" fill="url(#brush)"/>
+  <rect x="1.5" y="1.5" width="1449" height="442" rx="40.5" fill="none" stroke="#b9bbc2" stroke-opacity=".45" stroke-width="1.5"/>
+  <rect x="14" y="14" width="1424" height="417" rx="32" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M95,35 H1340 Q1385,35 1385,80 V365 Q1385,410 1340,410 H95 Q50,410 50,365 V80 Q50,35 95,35 Z" fill="url(#panelg)" stroke="#000" stroke-width="4"/>
+  <path d="M96,38 H1339 Q1382,38 1382,80" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5"/>
 
   <!-- carbon corners -->
-  <path d="M72,58 Q72,52 80,52 H170 L215,112 L200,128 H72 Z" fill="url(#carbon)"/>
-  <path d="M72,300 H190 L240,365 L225,392 H80 Q72,392 72,384 Z" fill="url(#carbon)"/>
-  <path d="M1210,52 H1335 Q1363,52 1363,80 V200 H1262 L1210,125 Z" fill="url(#carbon)"/>
-  <path d="M1262,262 H1363 V365 Q1363,392 1335,392 H1250 L1200,325 Z" fill="url(#carbon)"/>
+  <g>
+    <use href="#cTL" fill="url(#carbon)"/><use href="#cTL" fill="url(#sheen)"/>
+    <use href="#cBL" fill="url(#carbon)"/><use href="#cBL" fill="url(#sheen)"/>
+    <use href="#cTR" fill="url(#carbon)"/><use href="#cTR" fill="url(#sheen)"/>
+    <use href="#cBR" fill="url(#carbon)"/><use href="#cBR" fill="url(#sheen)"/>
+  </g>
 
   <!-- red accent lines -->
-  <g fill="none" stroke="var(--red)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+  <g fill="none" stroke="var(--red)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
     <path d="M110,57 L190,128"/>
     <path d="M112,385 L178,330"/>
     <path d="M330,300 L385,372 Q395,385 415,385 L1030,385 Q1065,385 1090,350 L1120,305 Q1135,282 1160,282 L1255,282"/>
     <path d="M1118,142 Q1138,177 1172,177 L1215,177 L1342,58"/>
   </g>
+  <g fill="none" stroke="#ffb0a0" stroke-opacity=".55" stroke-width="1" stroke-linecap="round">
+    <path d="M110,57 L190,128"/><path d="M112,385 L178,330"/>
+    <path d="M330,300 L385,372 Q395,385 415,385 L1030,385 Q1065,385 1090,350 L1120,305 Q1135,282 1160,282 L1255,282"/>
+    <path d="M1118,142 Q1138,177 1172,177 L1215,177 L1342,58"/>
+  </g>
 
   <!-- knob -->
+  <circle cx="253" cy="233" r="100" fill="#000" opacity=".5" filter="url(#soft)"/>
   <circle cx="253" cy="231" r="98" fill="url(#knobring)"/>
-  <circle cx="253" cy="231" r="88" fill="#0a0a0b"/>
-  <circle cx="253" cy="231" r="82" fill="url(#knobg)"/>
+  <circle cx="253" cy="231" r="95" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="7" stroke-dasharray="1.1 3.1"/>
+  <circle cx="253" cy="231" r="89" fill="#050506"/>
+  <circle cx="253" cy="231" r="83" fill="url(#knobg)"/>
   <g id="knobRot" style="transform-origin:253px 231px">
-    <circle cx="253" cy="231" r="80" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2" stroke-dasharray="2 5"/>
-    <circle cx="253" cy="160" r="3.5" fill="#fff" fill-opacity=".55"/>
+    <circle cx="253" cy="231" r="83" fill="#000" filter="url(#grain)" opacity=".9"/>
+    <circle cx="253" cy="231" r="79" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2" stroke-dasharray="2 5"/>
+    <circle cx="253" cy="161" r="3.5" fill="#fff" fill-opacity=".6"/>
   </g>
-  <g transform="translate(253,231)" opacity=".92">
-    <rect x="-23" y="-23" width="46" height="46" rx="6" fill="none" stroke="#d6d6da" stroke-width="3"/>
-    <path d="M-11,13 V-13 L11,13 V-13" fill="none" stroke="#d6d6da" stroke-width="4.5" stroke-linejoin="miter"/>
+  <circle cx="253" cy="231" r="83" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1.5"/>
+  <ellipse cx="226" cy="190" rx="52" ry="30" fill="url(#spec)" transform="rotate(-30 226 190)" opacity=".7"/>
+  <g transform="translate(253,231)" opacity=".95">
+    <rect x="-24" y="-24" width="48" height="48" rx="6" fill="none" stroke="#e1e1e5" stroke-width="3"/>
+    <path d="M-11,13 V-13 L11,13 V-13" fill="none" stroke="#e1e1e5" stroke-width="4.6" stroke-linejoin="miter"/>
   </g>
   <text x="366" y="231" transform="rotate(90 366 231)" class="small" style="font-size:12px;letter-spacing:.6px">MENU/VOICE</text>
   <text x="382" y="231" transform="rotate(90 382 231)" class="small" style="font-size:12px;letter-spacing:.6px">PUSH ENTER</text>
 
   <!-- left buttons -->
-  <rect x="73" y="190" width="100" height="84" rx="16" fill="#1a1b1d" stroke="#0a0a0b" stroke-width="2"/>
-  <text x="83" y="237" class="lab" style="font-size:17px">PTY</text>
+  <rect x="73" y="190" width="100" height="84" rx="16" fill="url(#rubber)" stroke="#050506" stroke-width="2"/>
+  <rect x="75" y="192" width="96" height="80" rx="14" fill="none" stroke="#fff" stroke-opacity=".1"/>
+  <text x="83" y="237" class="lab">PTY</text>
   <g stroke="var(--red)" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#glow)"><circle cx="124" cy="229" r="7"/><path d="M129,235 L135,241"/></g>
-
   <rect x="165" y="86" width="12" height="5" rx="2" fill="#777"/>
   <text x="177" y="97" class="lab">OFF</text>
   <text x="179" y="116" class="lab red" style="font-size:19px">SRC</text>
-
   <g filter="url(#glow)" fill="var(--red)"><path d="M104,292 q-3,0 -3,4 q2,10 11,15 q4,2 5,-2 l-1,-4 l-5,-2 l-2,2 q-4,-2 -6,-6 l2,-2 l-1,-5 z" transform="translate(-1,-4) scale(.95)"/></g>
   <text x="85" y="324" class="lab red" style="font-size:19px">CALL</text>
-
   <g fill="none" stroke="#b7b9bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M200,334 H212 q8,0 8,8 q0,8 -8,8 H200 M205,329 L199,334 L205,339" transform="translate(-8,-4) scale(.9)"/></g>
-  <text x="161" y="362" class="lab" style="font-size:17px">MODE</text>
-  <path d="M308,364 h14 v14 h-14 z" fill="none" stroke="#4a4b4e" stroke-width="2" opacity=".0"/>
+  <text x="161" y="362" class="lab">MODE</text>
   <g transform="translate(300,350)" opacity=".7"><rect x="0" y="0" width="14" height="16" rx="2" fill="none" stroke="#6a6c71" stroke-width="1.8"/><rect x="3" y="0" width="8" height="5" fill="#6a6c71"/></g>
 
   <!-- right buttons -->
@@ -124,42 +149,49 @@
   <text x="1296" y="304" class="lab" style="font-size:15px;opacity:.8">SCRL</text>
   <text x="1294" y="323" class="lab red" style="font-size:19px">DSPL</text>
 
+  <!-- USB flap -->
+  <rect x="1180" y="192" width="190" height="72" rx="24" fill="#000" opacity=".5" filter="url(#soft)"/>
   <rect x="1180" y="190" width="190" height="72" rx="24" fill="url(#usbg)" stroke="#000" stroke-width="2"/>
-  <rect x="1182" y="192" width="186" height="68" rx="22" fill="none" stroke="#fff" stroke-opacity=".12"/>
-  <g transform="translate(1332,226)" fill="none" stroke="#e6e6ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
-    <path d="M0,-17 V14"/><circle cx="0" cy="16" r="3.5" fill="#e6e6ea"/><path d="M0,0 L-8,-6 V-10 M0,-6 L8,-12 V-14"/><rect x="-11" y="-13" width="6" height="5" fill="#e6e6ea" stroke="none"/><circle cx="8" cy="-15" r="3" fill="#e6e6ea" stroke="none"/>
+  <rect x="1183" y="193" width="184" height="66" rx="21" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <rect x="1195" y="205" width="100" height="6" rx="3" fill="#000" opacity=".35"/>
+  <g transform="translate(1332,226)" fill="none" stroke="#ececf0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <path d="M0,-17 V14"/><circle cx="0" cy="16" r="3.5" fill="#ececf0"/><path d="M0,0 L-8,-6 V-10 M0,-6 L8,-12 V-14"/><rect x="-11" y="-13" width="6" height="5" fill="#ececf0" stroke="none"/><circle cx="8" cy="-15" r="3" fill="#ececf0" stroke="none"/>
   </g>
+  <!-- aux ring -->
+  <circle cx="1153" cy="357" r="31" fill="#000" opacity=".5" filter="url(#soft)"/>
   <circle cx="1153" cy="355" r="30" fill="#050506"/>
   <circle cx="1153" cy="355" r="24" fill="none" stroke="var(--red)" stroke-width="7" filter="url(#glow)"/>
-  <circle cx="1153" cy="355" r="15" fill="#08080a"/>
+  <circle cx="1153" cy="355" r="24" fill="none" stroke="#ffb0a0" stroke-opacity=".5" stroke-width="1.5"/>
+  <circle cx="1153" cy="355" r="15" fill="#08080a"/><circle cx="1153" cy="355" r="6" fill="#16161a"/>
 
   <!-- display housing -->
-  <path d="M470,75 H1030 L1080,125 V300 Q1080,312 1068,312 H432 Q420,312 420,300 V125 Z" fill="url(#glass)" stroke="#000" stroke-width="3"/>
-  <path d="M432,300 H1068" stroke="#000" stroke-width="1" opacity=".0"/>
+  <path d="M470,75 H1030 L1080,125 V300 Q1080,312 1068,312 H432 Q420,312 420,300 V125 Z" fill="url(#glass)" stroke="#000" stroke-width="4"/>
+  <g clip-path="url(#dispclip)">
+    <rect x="420" y="214" width="660" height="82" fill="#fff" opacity=".035"/>
+    <path d="M420,75 H760 L600,312 H420 Z" fill="url(#refl)"/>
+    <path d="M425,80 H1075" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
+  </g>
+  <path d="M470,77 H1030 L1078,125 V298 Q1078,310 1068,310 H432 Q422,310 422,298 V125 Z" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.5"/>
   <text x="725" y="108" text-anchor="middle" fill="#f1f1f1" style="font:700 38px 'Times New Roman',Georgia,serif;letter-spacing:3px">SONY</text>
-  <g fill="#7b7d83" opacity=".9"><path d="M425,138 l9,8 l-7,8 l-3,-3 m3,-13 v22 l9,-7 l-9,-8" fill="none" stroke="#7b7d83" stroke-width="2"/></g>
+  <path d="M434,138 l9,8 l-7,8 l-3,-3 m3,-13 v22 l9,-7 l-9,-8" fill="none" stroke="#7b7d83" stroke-width="2" transform="translate(-6,0)"/>
   <text x="447" y="148" style="font:600 19px Arial,Helvetica,sans-serif;fill:#8b8d93;letter-spacing:-.3px">Bluetooth</text>
   <text x="1068" y="150" text-anchor="end" style="font:600 18px Arial,Helvetica,sans-serif;fill:#8b8d93">DSX-A410BT</text>
 
   <!-- LCD -->
   <g id="lcdIcons">
     <path id="icoNote" class="ico fill" stroke="none" d="M0,-15 v20 a6,6 0 1 1 -3,-5 v-13 l13,-3 v6 z" transform="translate(445,252)"/>
-    <text id="icoEQ" x="500" y="205" style="font:italic 700 24px 'Share Tech Mono',monospace;fill:var(--lcd);opacity:.1">EQ</text>
+    <text id="icoEQ" x="500" y="205" style="font:italic 700 24px 'Courier New',monospace;fill:var(--lcd);opacity:.1">EQ</text>
     <g id="icoRep" class="ico" transform="translate(612,196)"><path d="M-9,-3 H6 l-3,-4 M9,3 H-6 l3,4"/></g>
     <g id="icoShuf" class="ico" transform="translate(655,196)"><path d="M-10,4 H-5 L3,-4 H10 M-10,-4 H-5 L3,4 H10 M7,-7 L10,-4 L7,-1 M7,1 L10,4 L7,7"/></g>
     <g id="icoBT" class="ico" transform="translate(1013,203)"><path d="M-6,-7 L7,5 L0,11 V-11 L7,-5 L-6,7"/></g>
     <g id="icoSig" class="ico" transform="translate(1012,242)"><path d="M3,-5 a7,7 0 0 1 0,10 M7,-8 a11,11 0 0 1 0,16"/><rect x="-10" y="-6" width="8" height="12" rx="1.5"/></g>
     <g id="icoUSB" class="ico" transform="translate(1012,268)"><rect x="-9" y="-6" width="12" height="12" rx="2"/><path d="M6,-5 a7,7 0 0 1 0,10"/></g>
   </g>
-  <g id="ghost"></g>
   <g id="lcdChars" transform="translate(34,0) skewX(-7)"></g>
   <g id="bars" clip-path="url(#lcdclip)"></g>
 
   <!-- under-display legend -->
-  <g class="small" style="font-size:15px">
-    <path d="M455,314 l8,0 l-4,7 z M541,321 l8,0 l-4,-7 z" fill="#c4c6cc" opacity="0" />
-    <text x="455" y="317" style="text-anchor:middle;font-size:12px;fill:#c4c6cc">▼ ALBUM ▲</text>
-  </g>
+  <text x="455" y="317" class="small" style="font-size:12px;fill:#c4c6cc">▼ ALBUM ▲</text>
   <g fill="none" stroke="#c4c6cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
     <path d="M578,314 h12 l-3,-3.5 M598,321 h-12 l3,3.5" transform="translate(0,-1)"/>
     <path d="M857,311 h5 l8,7 h6 M857,321 h5 l8,-7 h6 M873,308 l3,3 l-3,3 M873,318 l3,3 l-3,3" transform="translate(-2,0)"/>
@@ -168,29 +200,28 @@
   <text x="949" y="320" class="small" style="font-size:15px;fill:#c4c6cc">MIC</text>
   <g fill="#c4c6cc" opacity=".9"><polygon points="1022,311 1022,323 1032,317"/><rect x="1038" y="311" width="3.6" height="12"/><rect x="1045" y="311" width="3.6" height="12"/></g>
 
-  <!-- preset strips -->
   <g id="presets"></g>
 
   <!-- EXTRA BASS -->
-  <path id="bassBtn" d="M662,330 H794 L808,364 H648 Z" fill="url(#bassg)" stroke="#7a0a0a" stroke-width="1.5"/>
-  <path d="M662,330 H794 L808,364 H648 Z" fill="none" stroke="#fff" stroke-opacity=".12"/>
+  <path d="M662,332 H794 L808,366 H648 Z" fill="#000" opacity=".5" filter="url(#soft)"/>
+  <path id="bassBtn" d="M662,330 H794 L808,364 H648 Z" fill="url(#bassg)" stroke="#6e0707" stroke-width="1.5"/>
+  <path d="M664,332 H792 L797,344 H654 Z" fill="#fff" opacity=".18"/>
   <text x="725" y="352" text-anchor="middle" style="font:700 21px Arial Narrow,Arial,sans-serif;fill:#fff;letter-spacing:.3px;pointer-events:none">EXTRA BASS</text>
-  <circle id="bassLed" cx="632" cy="347" r="5" fill="#ffcc33" opacity="0"/>
+  <circle id="bassLed" cx="632" cy="347" r="5" fill="#ffcc33" opacity="0" filter="url(#glow)"/>
 
-  <!-- hit areas -->
   <g id="hits">
     <rect class="hit" data-act="src" x="115" y="80" width="125" height="60" rx="10"/>
     <rect class="hit" data-act="pty" x="73" y="190" width="95" height="84" rx="16"/>
     <rect class="hit" data-act="call" x="73" y="285" width="115" height="50" rx="10"/>
     <rect class="hit" data-act="mode" x="140" y="335" width="95" height="50" rx="10"/>
-    <circle class="hit" data-act="knob" cx="253" cy="231" r="86" style="fill:rgba(255,255,255,0)"/>
+    <circle class="hit" data-act="knob" cx="253" cy="231" r="86"/>
     <rect class="hit" data-act="next" x="1215" y="62" width="130" height="60" rx="10"/>
-    <rect class="hit" data-act="prev" x="1215" y="285" width="75" height="60" rx="10" transform="translate(-30,0)"/>
+    <rect class="hit" data-act="prev" x="1185" y="285" width="75" height="60" rx="10"/>
     <rect class="hit" data-act="dspl" x="1290" y="285" width="85" height="50" rx="10"/>
     <rect class="hit" data-act="usb" x="1180" y="190" width="190" height="72" rx="24"/>
+    <circle class="hit" data-act="aux" cx="1153" cy="355" r="30"/>
     <path class="hit" data-act="bass" d="M662,330 H794 L808,364 H648 Z"/>
   </g>
-  <text id="stDot" x="0" y="0" style="display:none"></text>
 </svg>
 
 <audio id="aud" preload="auto"></audio>
@@ -203,13 +234,14 @@
     <span class="pill">Source: <b id="tSrc">SYSTEM</b></span>
   </div>
   <details>
-    <summary>How it works &amp; controls</summary>
+    <summary>Controls</summary>
     <ul>
-      <li><b>SYSTEM</b> source shows whatever plays on your computer. Track title/artist/album come from the small helper <code>bridge.py</code> (run it once, see README); the spectrum comes from sharing your system/tab audio when the browser asks.</li>
-      <li><b>USB</b> source: click the USB port to load your own audio files — plays through the unit with EQ and EXTRA BASS.</li>
-      <li><kbd>SRC</kbd> tap = change source, hold = power off/on · knob: scroll/drag = volume, click = mute · <kbd>PTY</kbd> = EQ preset · <kbd>DSPL</kbd> = title / artist / album / clock / spectrum.</li>
-      <li>Presets: <b>1/2</b> album ▼▲ · <b>3</b> repeat · <b>4</b> shuffle · <b>5</b> (MIC) share system audio · <b>6</b> play/pause. Keys: <kbd>Space</kbd>, <kbd>←</kbd>/<kbd>→</kbd>, <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>D</kbd>, <kbd>E</kbd>.</li>
-      <li>EQ and EXTRA BASS only affect audio played by this page (USB source); browsers can't alter other apps' sound.</li>
+      <li><kbd>SRC</kbd> tap = SYSTEM → USB → AUX, hold = power off/on (the clock shows when off).</li>
+      <li><b>Knob:</b> scroll / drag / <kbd>↑</kbd><kbd>↓</kbd> = volume (controls your Mac's real volume in SYSTEM source) · click = MENU (BASS, TREBLE, BALANCE, DIMMER; click again for next item, rotate to change) · hold = ATT (mute).</li>
+      <li><kbd>MODE</kbd> = back / exit menu · <kbd>PTY</kbd> = EQ preset · <kbd>DSPL</kbd> = title / artist / album / clock / spectrum, hold = SCRL (restart scrolling).</li>
+      <li><kbd>CALL</kbd> = dial pad: type digits, <kbd>Enter</kbd> places the call through your phone/FaceTime app, <kbd>Backspace</kbd> deletes.</li>
+      <li>⏮ ⏭ = previous / next (hold = rewind / fast-forward in USB source) · 1/2 album ▼▲ · 3 repeat · 4 shuffle · 5 (MIC) share system audio · 6 play/pause · EXTRA BASS · USB port = load audio files · red ring = AUX (live line-in; use headphones to avoid feedback).</li>
+      <li>EQ, EXTRA BASS, bass/treble/balance shape audio played by this page (USB and AUX). In SYSTEM source the knob changes the Mac's volume through the bridge.</li>
     </ul>
   </details>
 </div>
@@ -221,85 +253,118 @@
 const NS = 'http://www.w3.org/2000/svg';
 const $ = s => document.querySelector(s);
 const mk = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-const BR = new URLSearchParams(location.search).get('bridge') || 'http://127.0.0.1:8765';
-const SRC = ['SYSTEM', 'USB'];
+const BR = new URLSearchParams(location.search).get('bridge') || (location.port === '8765' ? location.origin : 'http://127.0.0.1:8765');
+const SRC = ['SYSTEM', 'USB', 'AUX'];
 const EQS = [['FLAT',0,0,0],['ROCK',4,-1,4],['POP',-1,3,2],['HIP-HOP',5,0,2],['JAZZ',3,0,3],['VOCAL',-2,4,1],['EDM',5,-1,4]];
+const MENU = [['BASS', -6, 6], ['TREBLE', -6, 6], ['BALANCE', -10, 10], ['DIMMER', 0, 2]];
 const COLS = 12;
 
 const S = {
   on: true, src: 0, vol: 18, mute: false, eq: 0, bass: false, dspl: 0, repeat: false, shuffle: false,
+  tone: { bass: 0, treble: 0, bal: 0 }, dim: 0, menu: -1, menuUntil: 0, dial: null,
   sys: { title: '', artist: '', album: '', playing: false, bridge: false, capturing: false },
   list: [], idx: -1, msg: '', msgUntil: 0
 };
-const aud = $('#aud');
-const svg = $('#unit');
+const aud = $('#aud'), svg = $('#unit');
 
-/* ---------- build LCD ---------- */
-const chars = [];
+/* ---------- 14-segment display ---------- */
+const hs = (x1, x2, y) => [[x1+1,y],[x1+3.5,y-2.6],[x2-3.5,y-2.6],[x2-1,y],[x2-3.5,y+2.6],[x1+3.5,y+2.6]];
+const vs = (x, y1, y2) => [[x,y1+1],[x+2.6,y1+3.5],[x+2.6,y2-3.5],[x,y2-1],[x-2.6,y2-3.5],[x-2.6,y1+3.5]];
+const ds = (x1, y1, x2, y2, w) => { const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx, dy), nx = -dy/L*w/2, ny = dx/L*w/2; return [[x1+nx,y1+ny],[x2+nx,y2+ny],[x2-nx,y2-ny],[x1-nx,y1-ny]]; };
+const SEG = {
+  a: hs(5,27,3), d: hs(5,27,57), g1: hs(4,14.5,30), g2: hs(17.5,28,30),
+  f: vs(3,5,28), b: vs(29,5,28), e: vs(3,32,55), c: vs(29,32,55), i: vs(16,5,28), l: vs(16,32,55),
+  h: ds(7,7,14,26,4.2), j: ds(25,7,18,26,4.2), k: ds(7,53,14,34,4.2), m: ds(25,53,18,34,4.2)
+};
+const GL = {
+  '0':'a b c d e f','1':'b c','2':'a b d e g1 g2','3':'a b c d g2','4':'b c f g1 g2','5':'a c d f g1 g2','6':'a c d e f g1 g2','7':'a b c','8':'a b c d e f g1 g2','9':'a b c d f g1 g2',
+  A:'a b c e f g1 g2',B:'a b c d i l g2',C:'a d e f',D:'a b c d i l',E:'a d e f g1 g2',F:'a e f g1 g2',G:'a c d e f g2',H:'b c e f g1 g2',I:'a d i l',J:'b c d e',K:'e f g1 j m',L:'d e f',
+  M:'b c e f h j',N:'b c e f h m',O:'a b c d e f',P:'a b e f g1 g2',Q:'a b c d e f m',R:'a b e f g1 g2 m',S:'a c d f g1 g2',T:'a i l',U:'b c d e f',V:'e f k j',W:'b c e f k m',X:'h j k m',Y:'h j l',Z:'a j k d',
+  '-':'g1 g2','+':'g1 g2 i l','/':'j k','(':'j m',')':'h k','*':'h i j k l m g1 g2','_':'d','=':'g1 g2 d',"'":'i','"':'i b','<':'j m','>':'h k','!':'i dp','?':'a b g2 l dp','.':'dp',':':'co','&':'a g1 e f c d h','%':'h j k m f c'
+};
+const cells = [];
 for (let i = 0; i < COLS; i++) {
-  const x = 463 + i * 43.5 + 21.75;
-  const g = mk('text', { x, y: 277, class: 'ch ghostch' }); g.textContent = '8'; $('#ghost').append(g);
-  const t = mk('text', { x, y: 277, class: 'ch' }); $('#lcdChars').append(t); chars.push(t);
+  const g = mk('g', { transform: `translate(${463 + i * 43.5 + 5.75},217)` }); $('#lcdChars').append(g);
+  const segs = {};
+  for (const n in SEG) { const p = mk('polygon', { points: SEG[n].map(q => q.join(',')).join(' '), class: 'seg' }); g.append(p); segs[n] = p; }
+  segs.dp = mk('circle', { cx: 33.5, cy: 57, r: 3.2, class: 'seg' }); g.append(segs.dp);
+  const c1 = mk('circle', { cx: 16, cy: 20, r: 3.4, class: 'seg' }), c2 = mk('circle', { cx: 16, cy: 42, r: 3.4, class: 'seg' }); g.append(c1, c2); segs.co = [c1, c2];
+  cells.push({ segs, last: '' });
 }
-// ghost layer shares the skew
-$('#ghost').setAttribute('transform', 'translate(34,0) skewX(-7)');
+function setCell(i, ch) {
+  const c = cells[i]; if (c.last === ch) return; c.last = ch;
+  const on = new Set((GL[ch] || '').split(' ').filter(Boolean));
+  for (const n in c.segs) { const e = c.segs[n]; (Array.isArray(e) ? e : [e]).forEach(x => x.classList.toggle('on', on.has(n))); }
+}
 const NB = 32, bars = [];
 for (let i = 0; i < NB; i++) { const r = mk('rect', { x: 463 + i * 16.4, y: 277, width: 12, height: 2, fill: 'var(--lcd)' }); r.style.filter = 'url(#lcdglow)'; $('#bars').append(r); bars.push(r); }
 
 /* ---------- preset strips ---------- */
-const presetX = [436, 521, 605, 848, 932, 1016];
-presetX.forEach((x, i) => {
+[436, 521, 605, 848, 932, 1016].forEach((x, i) => {
   const p = $('#presets');
-  p.append(mk('rect', { x: x - 38, y: 334, width: 76, height: 18, rx: 4, fill: '#0c0c0d', stroke: '#2a2b2e' }));
+  p.append(mk('rect', { x: x - 37, y: 336, width: 76, height: 19, rx: 4, fill: '#000', opacity: .5, filter: 'url(#soft)' }));
+  p.append(mk('rect', { x: x - 38, y: 333, width: 76, height: 19, rx: 4, fill: 'url(#btn)', stroke: '#050506', 'stroke-width': 1.5 }));
+  p.append(mk('rect', { x: x - 36, y: 334.5, width: 72, height: 2, rx: 1, fill: '#fff', opacity: .22 }));
   const t = mk('text', { x, y: 378, class: 'num' }); t.textContent = i + 1; p.append(t);
   const h = mk('rect', { x: x - 40, y: 330, width: 80, height: 60, class: 'hit' }); h.dataset.act = 'p' + (i + 1); $('#hits').append(h);
 });
 
 /* ---------- audio graph ---------- */
-let ctx, chain = {}, anLocal, anSys, capStream, capNode;
+let ctx, chain = {}, anLocal, anSys, capStream, capNode, auxStream, auxNode;
 function ensureCtx() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
   ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const src = ctx.createMediaElementSource(aud);
-  chain.low = ctx.createBiquadFilter(); chain.low.type = 'lowshelf'; chain.low.frequency.value = 120;
-  chain.mid = ctx.createBiquadFilter(); chain.mid.type = 'peaking'; chain.mid.frequency.value = 1500; chain.mid.Q.value = .8;
-  chain.high = ctx.createBiquadFilter(); chain.high.type = 'highshelf'; chain.high.frequency.value = 6000;
-  chain.bass = ctx.createBiquadFilter(); chain.bass.type = 'lowshelf'; chain.bass.frequency.value = 90;
-  chain.gain = ctx.createGain();
+  const src = ctx.createMediaElementSource(aud); chain.src = src;
+  const bq = (type, f, q) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; if (q) n.Q.value = q; return n; };
+  chain.low = bq('lowshelf', 120); chain.mid = bq('peaking', 1500, .8); chain.high = bq('highshelf', 6000); chain.bass = bq('lowshelf', 90);
+  chain.pan = ctx.createStereoPanner(); chain.gain = ctx.createGain();
   anLocal = ctx.createAnalyser(); anLocal.fftSize = 256; anLocal.smoothingTimeConstant = .75;
   anSys = ctx.createAnalyser(); anSys.fftSize = 256; anSys.smoothingTimeConstant = .75;
   src.connect(chain.low); chain.low.connect(chain.mid); chain.mid.connect(chain.high); chain.high.connect(chain.bass);
-  chain.bass.connect(chain.gain); chain.gain.connect(anLocal); anLocal.connect(ctx.destination);
+  chain.bass.connect(chain.pan); chain.pan.connect(chain.gain); chain.gain.connect(anLocal); anLocal.connect(ctx.destination);
   applyAudio();
 }
 function applyAudio() {
+  $('#lcdChars').style.opacity = S.on ? [1, .7, .45][S.dim] : '';
   if (!ctx) return;
   const e = EQS[S.eq];
-  chain.low.gain.value = e[1]; chain.mid.gain.value = e[2]; chain.high.gain.value = e[3];
-  chain.bass.gain.value = S.bass ? 9 : 0;
-  chain.gain.gain.value = (S.mute || !S.on) ? 0 : Math.pow(S.vol / 50, 2);
+  chain.low.gain.value = e[1] + S.tone.bass; chain.mid.gain.value = e[2]; chain.high.gain.value = e[3] + S.tone.treble;
+  chain.bass.gain.value = S.bass ? 9 : 0; chain.pan.pan.value = S.tone.bal / 10;
+  chain.gain.gain.value = (S.mute || !S.on) ? 0 : (S.src === 0 ? 1 : Math.pow(S.vol / 50, 2));
 }
 
 /* ---------- display text ---------- */
+const clockText = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 function flash(t, ms = 1600) { S.msg = String(t).toUpperCase(); S.msgUntil = performance.now() + ms; mq.text = null; tick(); }
 function cur() {
   if (S.src === 0) return S.sys;
+  if (S.src === 2) return { title: 'AUX IN', artist: '', album: '', playing: !!auxNode };
   const t = S.list[S.idx];
   return t ? { title: t.title, artist: t.artist, album: t.album, playing: !aud.paused } : { title: '', artist: '', album: '', playing: false };
 }
+const sgn = n => (n > 0 ? '+' : '') + n;
+function menuText() {
+  const m = S.menu;
+  if (m === 0) return 'BASS ' + sgn(S.tone.bass);
+  if (m === 1) return 'TRE ' + sgn(S.tone.treble);
+  if (m === 2) return 'BAL ' + (S.tone.bal === 0 ? 'CNTR' : (S.tone.bal < 0 ? 'L' : 'R') + Math.abs(S.tone.bal));
+  return 'DIM ' + (3 - S.dim);
+}
 function currentText() {
-  if (!S.on) return '';
+  if (!S.on) return clockText();
   if (S.msg && performance.now() < S.msgUntil) return S.msg;
+  if (S.dial !== null) return S.dial === '' ? 'DIAL NUMBER' : S.dial;
+  if (S.menu >= 0) { if (performance.now() > S.menuUntil) S.menu = -1; else return menuText(); }
   const c = cur();
   switch (S.dspl) {
-    case 0: return (c.title || (S.src === 0 ? (S.sys.bridge ? 'NO TRACK' : (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'NO BRIDGE' : 'OPEN LOCALHOST:8765')) : (S.list.length ? 'PAUSE' : 'NO DEVICE'))).toUpperCase();
+    case 0: return (c.title || (S.src === 0 ? (S.sys.bridge ? 'NO TRACK' : (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'NO BRIDGE' : 'OPEN LOCALHOST:8765')) : (S.src === 1 ? (S.list.length ? 'PAUSE' : 'NO DEVICE') : 'NO SIGNAL'))).toUpperCase();
     case 1: return (c.artist || 'NO ARTIST').toUpperCase();
     case 2: return (c.album || 'NO ALBUM').toUpperCase();
-    case 3: { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+    case 3: return clockText();
     default: return '';
   }
 }
-let mq = { text: null, pos: 0, hold: 0 };
+let mq = { text: null, pos: 0, hold: 0 }, barsOn = false;
 function tick() {
   const txt = currentText();
   if (txt !== mq.text) mq = { text: txt, pos: 0, hold: 4 };
@@ -307,9 +372,9 @@ function tick() {
   if (txt.length <= COLS) w = txt;
   else if (mq.hold > 0) { mq.hold--; w = txt.slice(0, COLS); }
   else { const loop = txt + '   '; w = (loop + loop).slice(mq.pos, mq.pos + COLS); mq.pos = (mq.pos + 1) % loop.length; if (mq.pos === 0) mq.hold = 4; }
-  const showBars = S.on && S.dspl === 4 && !(S.msg && performance.now() < S.msgUntil);
-  barsOn = showBars;
-  chars.forEach((c, i) => { c.textContent = showBars ? '' : (w[i] || ''); });
+  const special = S.msg && performance.now() < S.msgUntil || S.dial !== null || S.menu >= 0;
+  barsOn = S.on && S.dspl === 4 && !special;
+  for (let i = 0; i < COLS; i++) setCell(i, barsOn ? ' ' : (w[i] || ' '));
   icons();
 }
 setInterval(tick, 330);
@@ -317,12 +382,9 @@ setInterval(tick, 330);
 function setIco(id, on) { const e = $(id); if (!e) return; if (e.tagName === 'text') e.style.opacity = on ? 1 : .1; else e.classList.toggle('on', !!on); }
 function icons() {
   const c = cur();
-  setIco('#icoNote', S.on && c.playing);
-  setIco('#icoEQ', S.on && S.eq > 0);
-  setIco('#icoRep', S.on && S.repeat);
-  setIco('#icoShuf', S.on && S.shuffle);
-  setIco('#icoBT', S.on && S.src === 0 && (S.sys.bridge || S.sys.capturing));
-  setIco('#icoSig', S.on && S.src === 0 && S.sys.capturing);
+  setIco('#icoNote', S.on && c.playing); setIco('#icoEQ', S.on && S.eq > 0);
+  setIco('#icoRep', S.on && S.repeat); setIco('#icoShuf', S.on && S.shuffle);
+  setIco('#icoBT', S.on && S.src === 0 && (S.sys.bridge || S.sys.capturing)); setIco('#icoSig', S.on && S.src === 0 && S.sys.capturing);
   setIco('#icoUSB', S.on && S.src === 1 && S.list.length > 0);
   $('#bassLed').style.opacity = S.on && S.bass ? 1 : 0;
   svg.classList.toggle('off', !S.on);
@@ -333,17 +395,17 @@ function icons() {
 }
 
 /* ---------- spectrum ---------- */
-let barsOn = false, fake = new Array(NB).fill(0), fakeT = 0;
+let fake = new Array(NB).fill(0), fakeT = 0;
 function raf() {
   requestAnimationFrame(raf);
   if (!barsOn) { bars.forEach(b => b.setAttribute('height', 0)); return; }
-  const c = cur(); const an = S.src === 1 ? anLocal : anSys;
+  const c = cur(), an = S.src === 0 ? anSys : anLocal;
   let vals = new Array(NB).fill(0);
-  const real = (S.src === 1 && !aud.paused && an) || (S.src === 0 && S.sys.capturing && an);
+  const real = an && ((S.src === 1 && !aud.paused) || (S.src === 0 && S.sys.capturing) || (S.src === 2 && auxNode));
   if (real) {
     const d = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(d);
     for (let i = 0; i < NB; i++) { const a = Math.floor(Math.pow(i / NB, 1.6) * 100) + 1, b = Math.floor(Math.pow((i + 1) / NB, 1.6) * 100) + 2; let m = 0; for (let k = a; k < b; k++) m = Math.max(m, d[k] || 0); vals[i] = m / 255; }
-  } else if (S.src === 0 && c.playing) {         // metadata says playing but no audio shared: idle animation
+  } else if (S.src === 0 && c.playing) {
     fakeT += .09;
     for (let i = 0; i < NB; i++) { const tgt = (.25 + .45 * Math.abs(Math.sin(fakeT * (.7 + i * .09) + i))) * (1 - i / (NB * 1.4)); fake[i] += (tgt - fake[i]) * .3; vals[i] = fake[i]; }
   }
@@ -360,8 +422,7 @@ async function startCapture() {
     if (!st.getAudioTracks().length) { st.getTracks().forEach(t => t.stop()); flash('NO AUDIO'); return; }
     capStream = st; capNode = ctx.createMediaStreamSource(new MediaStream(st.getAudioTracks())); capNode.connect(anSys);
     S.sys.capturing = true; flash('SHARING');
-    st.getAudioTracks()[0].addEventListener('ended', stopCapture);
-    st.getVideoTracks().forEach(t => t.addEventListener('ended', stopCapture));
+    st.getAudioTracks()[0].addEventListener('ended', stopCapture); st.getVideoTracks().forEach(t => t.addEventListener('ended', stopCapture));
   } catch (e) { flash('NO AUDIO'); }
 }
 function stopCapture() {
@@ -369,17 +430,31 @@ function stopCapture() {
   capNode = capStream = null; S.sys.capturing = false; icons();
 }
 
-/* ---------- bridge (now playing from the OS) ---------- */
+/* ---------- AUX (live line-in) ---------- */
+async function startAux() {
+  try {
+    ensureCtx();
+    auxStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    if (S.src !== 2) { stopAux(); return; }
+    auxNode = ctx.createMediaStreamSource(auxStream); auxNode.connect(chain.low); flash('AUX IN', 1500); applyAudio();
+  } catch (e) { flash('NO SIGNAL'); }
+}
+function stopAux() { try { auxNode && auxNode.disconnect(); auxStream && auxStream.getTracks().forEach(t => t.stop()); } catch (e) {} auxNode = auxStream = null; }
+
+/* ---------- bridge ---------- */
+let lastVolSet = 0, volTimer = null;
 async function poll() {
   try {
     const r = await fetch(BR + '/now', { cache: 'no-store' }); const j = await r.json();
-    const was = S.sys.title; S.sys.bridge = true;
+    S.sys.bridge = true;
     Object.assign(S.sys, { title: j.title || '', artist: j.artist || '', album: j.album || '', playing: !!j.playing });
-    if (S.on && S.src === 0 && j.title && j.title !== was) { S.msg = ''; }
+    if (typeof j.volume === 'number' && Date.now() - lastVolSet > 3000 && S.src === 0) S.vol = Math.max(0, Math.min(50, Math.round(j.volume / 2)));
   } catch (e) { S.sys.bridge = false; S.sys.title = S.sys.artist = S.sys.album = ''; S.sys.playing = false; }
   setTimeout(poll, 1000);
 }
 const bridgeCmd = c => fetch(BR + '/cmd/' + c, { method: 'POST' }).catch(() => flash('NO BRIDGE'));
+function sysVolume() { if (S.src !== 0 || !S.sys.bridge) return; lastVolSet = Date.now(); clearTimeout(volTimer); volTimer = setTimeout(() => fetch(BR + '/vol/' + S.vol * 2, { method: 'POST' }).catch(() => {}), 120); }
+function sysMute() { if (S.src === 0 && S.sys.bridge) fetch(BR + '/mute/' + (S.mute ? 1 : 0), { method: 'POST' }).catch(() => {}); }
 poll();
 
 /* ---------- local files (USB) ---------- */
@@ -414,7 +489,7 @@ $('#file').addEventListener('change', async e => {
   const tracks = await Promise.all(files.map(readTags));
   tracks.sort((a, b) => (a.album + a.file.name).localeCompare(b.album + b.file.name, undefined, { numeric: true }));
   S.list.forEach(t => URL.revokeObjectURL(t.url));
-  S.list = tracks; S.src = 1; S.msg = ''; playIdx(0);
+  S.list = tracks; if (S.src !== 1) setSrc(1, true); S.msg = ''; playIdx(0);
   e.target.value = '';
 });
 function playIdx(i) {
@@ -432,7 +507,7 @@ function nextTrack(auto) {
   if (!S.list.length) return;
   if (auto && S.repeat) return playIdx(S.idx);
   if (S.shuffle) return playIdx(Math.floor(Math.random() * S.list.length));
-  if (auto && S.idx === S.list.length - 1 && !S.repeat) { aud.pause(); return; }
+  if (auto && S.idx === S.list.length - 1) { aud.pause(); return; }
   playIdx(S.idx + 1);
 }
 function albumJump(dir) {
@@ -446,38 +521,68 @@ function albumJump(dir) {
 /* ---------- actions ---------- */
 function togglePlay() {
   if (S.src === 0) { S.sys.bridge ? bridgeCmd('playpause') : flash('NO BRIDGE'); return; }
+  if (S.src === 2) return flash('AUX IN');
   if (!S.list.length) return $('#file').click();
   ensureCtx(); aud.paused ? aud.play() : aud.pause();
 }
 function skip(dir) {
   if (S.src === 0) { S.sys.bridge ? bridgeCmd(dir > 0 ? 'next' : 'prev') : flash('NO BRIDGE'); return; }
-  if (!S.list.length) return flash('NO DEVICE');
+  if (S.src === 2 || !S.list.length) return flash('NO DEVICE');
   if (dir > 0) nextTrack(false); else if (aud.currentTime > 3) aud.currentTime = 0; else playIdx(S.idx - 1);
 }
-function setSrc(n) {
-  S.src = n; mq.text = null;
+function setSrc(n, quiet) {
+  if (S.src === 2 && n !== 2) stopAux();
+  S.src = n; mq.text = null; S.menu = -1;
   if (n !== 1) aud.pause();
-  flash(SRC[n], 1400);
-  if (n === 0) { if (!S.sys.capturing) startCapture(); }
+  if (!quiet) flash(SRC[n], 1400);
+  if (n === 0 && !S.sys.capturing && !quiet) startCapture();
+  if (n === 2) startAux();
   applyAudio(); icons();
 }
 function power(on) {
-  S.on = on;
+  S.on = on; S.menu = -1; S.dial = null;
   if (!on) { aud.pause(); } else { flash('WELCOME', 1800); }
-  mq.text = null; applyAudio(); icons();
+  mq.text = null; applyAudio(); icons(); tick();
 }
-function vol(d) { S.mute = false; S.vol = Math.max(0, Math.min(50, S.vol + d)); applyAudio(); flash('VOL ' + S.vol, 1200); }
+function setVol(n) { S.mute = false; S.vol = Math.max(0, Math.min(50, n)); applyAudio(); sysVolume(); }
+function rotate(d) {                       // knob rotation: menu value or volume
+  if (S.menu >= 0) {
+    const [, lo, hi] = MENU[S.menu]; S.menuUntil = performance.now() + 8000;
+    if (S.menu === 0) S.tone.bass = Math.max(lo, Math.min(hi, S.tone.bass + d));
+    else if (S.menu === 1) S.tone.treble = Math.max(lo, Math.min(hi, S.tone.treble + d));
+    else if (S.menu === 2) S.tone.bal = Math.max(lo, Math.min(hi, S.tone.bal + d));
+    else S.dim = Math.max(lo, Math.min(hi, S.dim - d));
+    applyAudio(); mq.text = null; tick();
+  } else { setVol(S.vol + d); flash('VOL ' + S.vol, 1200); }
+}
 function setEQ() { S.eq = (S.eq + 1) % EQS.length; applyAudio(); flash(EQS[S.eq][0], 1400); }
+function toggleMute() { S.mute = !S.mute; applyAudio(); sysMute(); flash(S.mute ? 'ATT' : 'VOL ' + S.vol, 1200); }
+function dialKey(k) {
+  if (/^[0-9*#+]$/.test(k)) { if (S.dial.length < 15) S.dial += k; }
+  else if (k === 'Backspace') S.dial = S.dial.slice(0, -1);
+  else if (k === 'Enter') return callNow();
+  else if (k === 'Escape') { S.dial = null; }
+  mq.text = null; tick();
+}
+function callNow() {
+  if (!S.dial) { S.dial = null; return flash('CANCEL', 900); }
+  const n = S.dial; S.dial = null; flash('CALLING', 1800); window.open('tel:' + n, '_self');
+}
 
 const actions = {
   src: () => setSrc((S.src + 1) % SRC.length),
   pty: setEQ,
-  call: () => flash('NO PHONE'),
-  mode: () => { S.msg = ''; const d = new Date(); flash(String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'), 2500); },
-  knob: () => { S.mute = !S.mute; applyAudio(); flash(S.mute ? 'ATT' : 'VOL ' + S.vol, 1200); },
+  call: () => { if (S.dial === null) { S.dial = ''; S.menu = -1; mq.text = null; tick(); } else callNow(); },
+  mode: () => { if (S.dial !== null) { S.dial = null; flash('BACK', 700); } else if (S.menu >= 0) { S.menu = -1; flash('BACK', 700); } else flash(clockText(), 2500); },
+  knob: () => {
+    S.dial = null;
+    if (S.menu < 0) S.menu = 0; else if (++S.menu >= MENU.length) { S.menu = -1; flash('OK', 800); }
+    S.menuUntil = performance.now() + 8000; mq.text = null; tick();
+  },
   next: () => skip(1), prev: () => skip(-1),
   dspl: () => { S.dspl = (S.dspl + 1) % 5; S.msg = ''; mq.text = null; flash(['TITLE', 'ARTIST', 'ALBUM', 'CLOCK', 'SPECTRUM'][S.dspl], 900); },
   usb: () => $('#file').click(),
+  aux: () => setSrc(S.src === 2 ? 0 : 2),
   bass: () => { S.bass = !S.bass; applyAudio(); flash(S.bass ? 'EXTRA BASS' : 'BASS OFF', 1400); },
   p1: () => albumJump(-1), p2: () => albumJump(1),
   p3: () => { S.repeat = !S.repeat; flash(S.repeat ? 'REPEAT ON' : 'REPEAT OFF', 1200); },
@@ -486,35 +591,40 @@ const actions = {
   p6: togglePlay
 };
 
-let holdTimer = null, held = false;
+/* press / hold handling */
+let timer = null, seekTimer = null, held = false, drag = null;
+const act = e => e.target.dataset && e.target.dataset.act;
 svg.addEventListener('pointerdown', e => {
-  const a = e.target.dataset && e.target.dataset.act;
-  held = false;
-  if (a === 'src') holdTimer = setTimeout(() => { held = true; power(!S.on); }, 800);
+  const a = act(e); held = false; if (!a) return;
+  if (a === 'src') timer = setTimeout(() => { held = true; power(!S.on); }, 800);
+  else if (!S.on) return;
+  else if (a === 'knob') { drag = { y: e.clientY, x: e.clientX, v: S.vol, moved: false }; timer = setTimeout(() => { if (!drag.moved) { held = true; toggleMute(); } }, 650); }
+  else if (a === 'dspl') timer = setTimeout(() => { held = true; mq = { text: mq.text, pos: 0, hold: 0 }; flash('SCROLL', 700); setTimeout(() => { S.msg = ''; mq = { text: null, pos: 0, hold: 0 }; tick(); }, 720); }, 700);
+  else if ((a === 'next' || a === 'prev') && S.src === 1) timer = setTimeout(() => { held = true; const d = a === 'next' ? 4 : -4; seekTimer = setInterval(() => { aud.currentTime = Math.max(0, aud.currentTime + d); }, 200); }, 450);
 });
-['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => svg.addEventListener(ev, () => clearTimeout(holdTimer)));
+const release = () => { clearTimeout(timer); clearInterval(seekTimer); seekTimer = null; };
+['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => { release(); if (drag && drag.moved) { held = true; } drag = null; }));
+svg.addEventListener('pointerleave', release);
 svg.addEventListener('click', e => {
-  const a = e.target.dataset && e.target.dataset.act; if (!a) return;
+  const a = act(e); if (!a) return;
   if (held) { held = false; return; }
   if (!S.on) { if (a === 'src') power(true); return; }
   actions[a] && actions[a]();
 });
-// knob: wheel & drag
-svg.addEventListener('wheel', e => { if (!S.on) return; if (e.target.dataset.act === 'knob') { e.preventDefault(); vol(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
-let drag = null;
-svg.addEventListener('pointerdown', e => { if (e.target.dataset.act === 'knob') drag = { y: e.clientY, x: e.clientX, v: S.vol, moved: false }; });
+svg.addEventListener('wheel', e => { if (S.on && act(e) === 'knob') { e.preventDefault(); rotate(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
 window.addEventListener('pointermove', e => {
-  if (!drag || !S.on) return; const dy = drag.y - e.clientY + (e.clientX - drag.x);
-  if (Math.abs(dy) > 4) { drag.moved = true; const nv = Math.max(0, Math.min(50, drag.v + Math.round(dy / 6))); if (nv !== S.vol) { S.mute = false; S.vol = nv; applyAudio(); flash('VOL ' + S.vol, 1200); } }
+  if (!drag || !S.on) return;
+  const steps = Math.round((drag.y - e.clientY + (e.clientX - drag.x)) / 7);
+  if (Math.abs(drag.y - e.clientY) + Math.abs(e.clientX - drag.x) > 5) drag.moved = true;
+  if (drag.moved && steps !== drag.steps) { const d = steps - (drag.steps || 0); drag.steps = steps; clearTimeout(timer); rotate(d); }
 });
-window.addEventListener('pointerup', () => { if (drag && drag.moved) { const k = drag; setTimeout(() => {}, 0); held = true; setTimeout(() => held = false, 0); } drag = null; });
-// keyboard
 window.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
-  const m = { ' ': 'p6', ArrowRight: 'next', ArrowLeft: 'prev', d: 'dspl', e: 'pty', b: 'bass', m: 'knob', s: 'src' }[e.key];
-  if (m) { e.preventDefault(); if (S.on || m === 'src') (S.on ? actions[m]() : power(true)); }
-  if (e.key === 'ArrowUp') { e.preventDefault(); S.on && vol(1); }
-  if (e.key === 'ArrowDown') { e.preventDefault(); S.on && vol(-1); }
+  if (S.on && S.dial !== null) { if (/^[0-9*#+]$/.test(e.key) || ['Backspace', 'Enter', 'Escape'].includes(e.key)) { e.preventDefault(); return dialKey(e.key); } }
+  const m = { ' ': 'p6', ArrowRight: 'next', ArrowLeft: 'prev', d: 'dspl', e: 'pty', b: 'bass', m: 'mute', s: 'src', c: 'call', Enter: 'knob', Escape: 'mode' }[e.key];
+  if (m) { e.preventDefault(); if (!S.on) { if (m === 'src') power(true); } else if (m === 'mute') toggleMute(); else actions[m](); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); S.on && rotate(1); }
+  if (e.key === 'ArrowDown') { e.preventDefault(); S.on && rotate(-1); }
 });
 if ('mediaSession' in navigator) {
   navigator.mediaSession.setActionHandler('play', () => S.src === 1 && aud.play());
@@ -523,8 +633,8 @@ if ('mediaSession' in navigator) {
   navigator.mediaSession.setActionHandler('previoustrack', () => S.src === 1 && skip(-1));
 }
 
-flash('WELCOME', 2200); icons(); tick();
-window.__S = S; // handy for debugging
+flash('WELCOME', 2200); icons(); tick(); applyAudio();
+window.__S = S; window.__act = actions;
 })();
 </script>
 </body>

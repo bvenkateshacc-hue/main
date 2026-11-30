@@ -6,7 +6,7 @@ A Sony DSX-A410BT-style faceplate that shows whatever is playing on your compute
 ```bash
 cd sony-player
 python3 bridge.py          # now-playing bridge (add --demo to try fake tracks)
-python3 -m http.server 8000   # then open http://localhost:8000
+# then open http://localhost:8765 (the bridge serves the app)
 ```
 (`index.html` also works opened directly from disk.)
 
