@@ -8,12 +8,14 @@ here=$(cd "$(dirname "$0")" && pwd); work=$here/.upstream; out=$here/dist/usb
 [ -d "$work/.git" ] || git clone "$UPSTREAM" "$work"
 git -C "$work" fetch --quiet origin && git -C "$work" checkout --quiet "$PIN"
 rm -rf "$out"; mkdir -p "$out"
-cp -r "$work/NaviMaps" "$work/AutoKit" "$work/TC" "$out/"          # disguise folder + vendor app + file manager
-for name in LaunchAutoKit LaunchTotalCommander LaunchRecon; do
+cp -r "$work/NaviMaps" "$work/AutoKit" "$out/"                       # disguise folder + vendor app
+[ "${WITH_TC:-0}" = 1 ] && cp -r "$work/TC" "$out/"                 # optional file manager: WITH_TC=1 ./build.sh
+names="LaunchAutoKit LaunchRecon"; [ "${WITH_TC:-0}" = 1 ] && names="$names LaunchTotalCommander"
+for name in $names; do
   mkdir -p "$out/$name"
   cp "$work/LaunchAutoKit/MortScript.exe" "$work/LaunchAutoKit/Arthur.exe" "$out/$name/"   # MortScript + stub
 done
 cp "$here/scripts/launch_autokit.mscr"     "$out/LaunchAutoKit/Arthur.mscr"
-cp "$here/scripts/launch_filemanager.mscr" "$out/LaunchTotalCommander/Arthur.mscr"
+[ "${WITH_TC:-0}" = 1 ] && cp "$here/scripts/launch_filemanager.mscr" "$out/LaunchTotalCommander/Arthur.mscr" || true
 cp "$here/scripts/recon.mscr"              "$out/LaunchRecon/Arthur.mscr"
 echo "Built $out - copy its CONTENTS to the root of a FAT32 USB stick."

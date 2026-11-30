@@ -16,11 +16,11 @@ Only works if your head unit is the **Windows CE** type. Unverified for the BS6 
 
 ## What is ours vs. upstream
 - Ours: `scripts/*.mscr` (launcher, file-manager launcher, read-only recon), `build.sh`.
-- Upstream, fetched at build time, not stored here: AutoKit (Carlinkit), MortScript, Total Commander, NaviMaps.
+- Upstream, fetched at build time, not stored here: AutoKit (Carlinkit), MortScript, NaviMaps, and Total Commander only with `WITH_TC=1`.
   They are closed-source binaries from a small third-party repo; they run with full rights on your unit and I have not audited them.
 
 ## Steps
-1. `./build.sh`, then copy the contents of `dist/usb/` to the root of a FAT32 stick.
+1. `./build.sh` (add `WITH_TC=1` only if you want the optional file manager), then copy the contents of `dist/usb/` to the root of a FAT32 stick.
 2. **Before changing anything**, write down (photo) the current Settings > General > Map Path. That is your rollback.
 3. Check Settings > General has Map Update and Map Path. If not, stop: wrong variant.
 4. Run Map Update (engine on). Do not switch off or pull the stick mid-copy.
