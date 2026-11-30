@@ -6,7 +6,9 @@ Reads whatever media is playing in the OS and serves it on http://127.0.0.1:8765
   POST /cmd/<playpause|next|prev>
 
 Linux:   needs `playerctl`           (sudo apt install playerctl)
-macOS:   Spotify / Music apps        (no extra install)
+macOS:   Spotify / Music apps, or Spotify Web in Chrome/Brave/Edge/Arc/Safari
+         (web play/pause/next needs: Chrome > View > Developer > Allow JavaScript from Apple Events;
+          Safari > Develop > Allow JavaScript from Apple Events)
 Windows: pip install winsdk          (any app that shows in the media overlay)
 Use --demo to serve fake tracks for trying the UI.
 """
@@ -31,19 +33,58 @@ def now_linux():
 def cmd_linux(c): run(["playerctl", {"playpause": "play-pause", "next": "next", "prev": "previous"}[c]])
 
 MAC_APPS = ["Spotify", "Music"]
+# Spotify Web Player running in a browser tab (title is "Song \u2022 Artist")
+CHROMIUM = ["Google Chrome", "Brave Browser", "Microsoft Edge", "Arc", "Vivaldi"]
+WEB_JS = {"playpause": "control-button-playpause", "next": "control-button-skip-forward", "prev": "control-button-skip-back"}
+
+def mac_running(app): return run(["osascript", "-e", f'application "{app}" is running']) == "true"
+
+def mac_web_title():
+    for app in CHROMIUM + ["Safari"]:
+        if not mac_running(app): continue
+        name = "name" if app == "Safari" else "title"
+        out = run(["osascript", "-e", f'''tell application "{app}"
+repeat with w in windows
+repeat with t in tabs of w
+if (URL of t) contains "open.spotify.com" then return {name} of t
+end repeat
+end repeat
+end tell'''])
+        if out: return out
+    return ""
+
+def mac_web_click(c):
+    js = f"document.querySelector('[data-testid=\"{WEB_JS[c]}\"]').click()"
+    for app in CHROMIUM + ["Safari"]:
+        if not mac_running(app): continue
+        call = f'do JavaScript "{js.replace(chr(34), chr(92)+chr(34))}" in t' if app == "Safari" else f'execute t javascript "{js.replace(chr(34), chr(92)+chr(34))}"'
+        cond = 'URL of t contains "open.spotify.com"'
+        run(["osascript", "-e", f'''tell application "{app}"
+repeat with w in windows
+repeat with t in tabs of w
+if ({cond}) then {call}
+end repeat
+end repeat
+end tell'''])
+
 def now_mac():
     for app in MAC_APPS:
-        if run(["osascript", "-e", f'application "{app}" is running']) != "true": continue
+        if not mac_running(app): continue
         out = run(["osascript", "-e", f'tell application "{app}" to (player state as string) & "\t" & (name of current track) & "\t" & (artist of current track) & "\t" & (album of current track)'])
         p = (out.split("\t") + ["", "", "", ""])[:4]
         if p[1]: return dict(playing=p[0] == "playing", title=p[1], artist=p[2], album=p[3])
+    t = mac_web_title()
+    if "\u2022" in t:                       # a track is loaded in the web player
+        title, artist = [x.strip() for x in t.split("\u2022", 1)]
+        return dict(playing=True, title=title, artist=artist, album="")
     return dict(playing=False, title="", artist="", album="")
 
 def cmd_mac(c):
     verb = {"playpause": "playpause", "next": "next track", "prev": "previous track"}[c]
     for app in MAC_APPS:
-        if run(["osascript", "-e", f'application "{app}" is running']) == "true":
+        if mac_running(app):
             run(["osascript", "-e", f'tell application "{app}" to {verb}']); return
+    mac_web_click(c)
 
 async def _win(c=None):
     from winsdk.windows.media.control import GlobalSystemMediaTransportControlsSessionManager as M
